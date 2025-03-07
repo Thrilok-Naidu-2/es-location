@@ -1,0 +1,34 @@
+{
+  "locations": {
+    "listing": {
+      "content": [
+        {
+          "locationId": "1234567891234",
+          "locationName": "Marble Arch",
+          "locationDescription": "Store",
+          "legacyShortDesc": "137",
+          "sapSiteCode": "1371",
+          "salesOrganisation": "1000",
+          "locationType": "In-store Cafe"
+        },
+        {
+          "locationId": "7845589756823",
+          "locationName": "Bradford NDC",
+          "locationDescription": "Depot",
+          "legacyShortDesc": "917",
+          "sapSiteCode": "1379",
+          "salesOrganisation": "1050",
+          "locationType": "Full Line"
+        }
+      ],
+      "totalElements": 2,
+      "totalPages": 1,
+      "last": true,
+      "sort": null,
+      "first": true,
+      "numberOfElements": 2,
+      "size": 7,
+      "number": 0
+    }
+  }
+}

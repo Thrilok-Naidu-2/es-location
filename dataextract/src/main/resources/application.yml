@@ -1,0 +1,52 @@
+micronaut:
+  application:
+    name: location-service
+  server:
+    port: 9099
+  data:
+    mongodb:
+      databaseName: dev-es-0001
+      collectionName: location-v2 #subject to correction
+      locationTimesCollection: LocationTimes_v2
+      locationGroupCollection: GlnLocationGroups
+      locationGroupMasterCollectionName: LocationGroup
+      dataExtractStatusCollectionName: StandAloneDataExtractStatus
+
+jackson:
+  serialization:
+    write-dates-as-timestamps: false
+
+mongodb:
+  uri: ${ES-MONGO-URI}
+
+storage:
+  blob:
+    resourceContext:
+      locationExtract:
+        storageAccessPolicyName: locationExtractSasPolicy
+        containerName: locationextracts
+        blobName: location.json
+        extractInterval: 30
+        extractIntervalUnit: MINUTES
+        estimatedTimeToCreateInSec: 10
+      locationTimesExtract:
+        storageAccessPolicyName: locationTimesExtractSasPolicy
+        containerName: locationextracts
+        blobName: locationTimes.json
+        extractInterval: 30
+        extractIntervalUnit: MINUTES
+        estimatedTimeToCreateInSec: 10
+      locationGroupExtract:
+        storageAccessPolicyName: locationGroupExtractSasPolicy
+        containerName: locationextracts
+        blobName: locationGroup.json
+        extractInterval: 30
+        extractIntervalUnit: MINUTES
+        estimatedTimeToCreateInSec: 10
+    account:
+      defaultEndPointProtocol: https
+      accountName: esecpdevdataextractblob
+      endPointSuffix: core.windows.net
+      accountKey: {STORAGE-BLOB-ACCOUNT-KEY}
+
+

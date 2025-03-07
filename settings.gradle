@@ -1,0 +1,26 @@
+pluginManagement {
+    repositories {
+        maven {
+            credentials {
+                username repoManagerUsername
+                password repoManagerPassword
+            }
+            url "${repoManagerUrl}/DigitalInnovation/mands-gradle-integration-test"
+        }
+
+        maven {
+            credentials {
+                username repoManagerUsername
+                password repoManagerPassword
+            }
+            url "${repoManagerUrl}/DigitalInnovation/mands-gradle-acceptance-test"
+        }
+        maven {
+            url "https://plugins.gradle.org/m2/"
+        }
+    }
+}
+
+rootProject.name="es-location-service"
+include 'dataextract'
+

@@ -1,0 +1,374 @@
+#%RAML 1.0
+title: location-service and location-dataextract-service
+version: v1
+baseUri: https://{host}/api/locations/v{apiversion} 
+description: This is the definition of the Location Service Domain.
+baseUriParameters:
+  host:
+    displayName: URI for the service
+    type: string
+    enum: [ "location-service.dev.platform.mnscorp.net", "location-service-stage.dev.platform.mnscorp.net", "location-service.prod.services.mnscorp.net","api-dev.marksandspencer.com","api.marksandspencer.com" ]
+  apiversion:
+    displayName: ApiVersion
+    type: string
+    enum: [ "1" ]
+mediaType: application/json
+annotationTypes:
+  deprecate:
+  admin:
+securitySchemes:
+  basic:
+    description: |
+      This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern](https://confluence.marksandspencer.app/display/SER/Authorisation+and+Authentication+Patterns)
+    type: Basic Authentication
+  mns-apigee:
+    type: Pass Through
+    displayName: Apigee Tokens
+    description: When hitting the Apigee URLs this security scheme of Apigee Tokens must be used.  To get your application tokens you must have registered your app in Apigee.
+    describedBy: 
+      headers: 
+        Authorization:
+          required: true
+          pattern: "MSAuth apikey=.*, ?secretkey=.*"
+          example: "MSAuth apikey=RnCbl7, secretkey=4lqv2il"
+securedBy: [mns-apigee, basic]
+types: 
+  common-error-response-json: !include common/common-error-response.schema.json
+  BasicLocation:
+      type: !include responses/get-location-200.schema.json
+      example: !include responses/get-location-200.example.json
+  LocationTimes:
+      type: !include responses/get-location-times-200.schema.json
+      example: !include responses/get-location-times-200.example.json
+  LocationGroup:
+      type: !include responses/location-groups.schema.json
+      example: !include responses/get-location-group-200.example.json
+  LocationListing:
+      type: !include responses/get-locations-listings-200.schema.json
+      example: !include responses/get-locations-listings-200.example.json
+  LocationTimesUI:
+      type: !include responses/get-location-times-ui-200.schema.json
+      examples:
+        basic: !include responses/get-location-times-ui-200.example.json
+        service: !include responses/get-location-times-ui-200.example2.json
+  DataExtract:
+      type: !include responses/dataextract-locations.schema.json
+      example: !include responses/dataextract-locations.example.json
+  DataExtract-times:
+      type: !include responses/dataextract-location-times.schema.json
+      example: !include responses/dataextract-location-times.example.json
+  DataExtractGroup:
+      type: !include responses/dataextract-expose-location-groups.schema.json
+      example: !include responses/dataextract-expose-location-groups.example.json
+
+documentation:
+  - title: Home
+    content: |
+      The Location Service Domain contains the definition of all endpoints (operation and events) that are part of the Location Service Domain. 
+      
+      Each Resource (Operation / Event) described here provides:
+      - a list of the request URL, 
+      - what data is required in the request,
+      - what additional queries are present.
+
+      Enterprise Services validate incoming data from the source systems and filter out anything that doesn't match certain criteria.  The criteria is as follows:
+      - IntlLocNo1 exists and is not only zeroes,
+      - IntlLocNo2 exists,
+      - IntLocNoInd exists
+      - Additional check sum is computed based on IntlLocNo1 and IntlLocNo2. The computed checksum is checked against IntLocNoInd to check if SAP provided checksum matches the computed one.
+      
+      The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary](https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
+resourceTypes: 
+  general-types: !include common/header-resourcetypes-trait.yaml
+traits: !include common/common-traits.yaml
+/listing:
+  description: This provides a list of location. This list can be filtered using the parameters.
+  type: general-types
+  get:
+    description: This will return a summarised paging list of all the locations and the hypermedia which can be filtered using the parameters.
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    queryParameters:
+      page:
+        displayName: Page number
+        description: Page to be retrieved
+        type: number
+        required: false
+        example: 0
+      size:
+        displayName: Page size
+        description: Page size of page to be retrieved
+        type: number
+        required: false
+        example: 7
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/get-locations-listings-paging-200.schema.json
+            example: !include responses/get-locations-listings-paging-200.example.json
+/search:
+  description: search locations with locationId, locationName and salesOrganisation and wild cards
+  type: general-types
+  get:
+    description: This will return a summarised paging list of all the locations and the hypermedia
+    securedBy: basic
+    is: [with-common-error-responses-json,with-paging]
+    queryParameters:
+      locationId:
+        displayName: locationId
+        description: unique ID of the location
+        example: "1234"
+        required: false
+      locationName:
+        displayName: locationName
+        description: Name of the location
+        example: "Marble Arch"
+        required: false
+      salesOrganisation:
+        displayName: salesOrganisation
+        description: Defines the company code that the site is assigned to for accounting
+        example: "1000"
+        required: false
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/get-locations-listings-paging-200.schema.json
+            example: !include responses/get-locations-listings-paging-200.example.json
+/id/{locationId}:
+  description: Interact with a specific location
+  type: general-types
+  uriParameters: 
+    locationId: 
+      displayName: locationId
+      description: unique ID of the location
+      example: "1234"
+      required: true
+  get:
+    displayName: Get Location
+    description: This will return an object of the location details and the hypermedia
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/get-location-200.schema.json
+            example: !include responses/get-location-200.example.json
+/details:
+  description: returns detailed locations for the given locationIds
+  type: general-types
+  post:
+    (deprecate): To be renamed /locations/v1/ids
+    description: This will return a detailed list for the locations ids submitted
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    body:
+      application/json:
+        type: !include requests/details-locations-locationIds.schema.json
+        example: !include requests/details-locations-locationIds.example.json
+    responses:
+      200:
+        description: Successfully returns a detailed list of the locations submitted
+        body:
+          application/json:
+            type: !include responses/get-locations-200.schema.json
+            example: !include responses/get-locations-200.example.json
+  get:
+    description: This will return a detailed location
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    queryParameters:
+      sapSiteCode:
+        displayName: sapSiteCode
+        description: 4 digit sapSiteCode
+        example: "1234"
+        required: true
+    responses:
+      200:
+        description: Successfully returns a detailed list of the locations submitted
+        body:
+          application/json:
+            type: !include responses/get-location-200.schema.json
+            example: !include responses/get-location-200.example.json
+/details/sapSiteCode:
+  description: |
+    Tactical - needs changing to /details
+    returns detailed locations for the given sapSiteCodes
+  type: general-types
+  post:
+    (deprecate): To be renamed /details/sapSiteCodes
+    description: This will return a detailed list of locations for each sapSitecode submitted
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    body:
+      application/json:
+        type: !include requests/details-locations-sapSiteCodes.schema.json
+        example: !include requests/details-locations-sapSiteCodes.example.json
+    responses:
+      200:
+        description: Successfully returns a detailed list of the locations submitted
+        body:
+          application/json:
+            type: !include responses/get-locations-200.schema.json
+            example: !include responses/get-locations-200.example.json
+/details/sapSiteCodes:
+  description: |
+    Tactical - needs changing to /details
+    returns detailed locations for the given sapSiteCodes
+  type: general-types
+  post:
+    description: This will return a detailed list of locations for each sapSitecode submitted
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    body:
+      application/json:
+        type: !include requests/details-locations-sapSiteCodes.schema.json
+        example: !include requests/details-locations-sapSiteCodes.example.json
+    responses:
+      200:
+        description: Successfully returns a detailed list of the locations submitted
+        body:
+          application/json:
+            type: !include responses/get-locations-200.schema.json
+            example: !include responses/get-locations-200.example.json
+/ids:
+  description: returns detailed locations for the given locationIds
+  type: general-types
+  post:
+    description: This will return a detailed list for the SAPSitecode ids submitted
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    body:
+      application/json:
+        type: !include requests/details-locations-locationIds.schema.json
+        example: !include requests/details-locations-locationIds.example.json
+    responses:
+      200:
+        description: Successfully returns a detailed list of the locations submitted
+        body:
+          application/json:
+            type: !include responses/get-locations-200.schema.json
+            example: !include responses/get-locations-200.example.json
+
+/times/{locationId}:
+  description: Returns the location time information for the given location id.
+  type: general-types
+  uriParameters:
+    locationId:
+      displayName: locationId
+      description: unique ID of the location
+      example: "5012068013712"
+      required: true
+  get:
+    displayName: Get Location Times
+    description: This will return location times for the given location id.
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/get-location-times-200.schema.json
+            example: !include responses/get-location-times-200.example.json
+/dataextract:
+  description: Extracting all locations
+  type: general-types
+  get:
+    displayName: GET_all_locations_extract
+    description: Getting the all locations extract. Expiry time for the data-extract blob is 30 minutes.
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      201:
+        body:
+          application/json:
+            type: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
+      202:
+        body:
+          application/json:
+            type: !include responses/get-dataextract-ongoing-response.schema.json
+            example: !include responses/get-dataextract-ongoing-response.example.json
+
+/times/dataextract:
+  description: Extracting all location times
+  type: general-types
+  get:
+    displayName: GET_all_location_times_extract
+    description: Getting the all location times extract. Expiry time for the data-extract blob is 30 minutes.
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      201:
+        body:
+          application/json:
+            type: !include responses/get-dataextract-completed-response.schema.json
+            example: !include responses/get-dataextract-completed-response.example.json
+      202:
+        body:
+          application/json:
+            type: !include responses/get-dataextract-ongoing-response.schema.json
+            example: !include responses/get-dataextract-ongoing-response.example.json
+/locationgroup/{locationId}:
+  description: Returns the location group information for the given location id.
+  type: general-types
+  uriParameters:
+    locationId:
+      displayName: locationId
+      description: unique ID of the location
+      example: "0000000001874"
+      required: true
+  get:
+    displayName: Get Location group
+    description: This will return location groups for the given location id.
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/location-groups.schema.json
+            example: !include responses/get-location-group-200.example.json
+
+/group/dataextract:
+  description: Extracting all location groups
+  type: general-types
+  get:
+    displayName: GET_all_location_groups_extract
+    description: Getting the all location groups extract. Expiry time for the data-extract blob is 30 minutes.
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      201:
+        body:
+          application/json:
+            type: !include responses/dataextract-expose-location-groups.schema.json
+            example: !include responses/dataextract-expose-location-groups.example.json
+      202:
+        body:
+          application/json:
+            type: !include responses/get-dataextract-ongoing-response.schema.json
+            example: !include responses/get-dataextract-ongoing-response.example.json
+/times/sapSiteCode/{sapSiteCode}:
+  description: Returns the location hours for the given location sapSiteCode.
+  type: general-types
+  uriParameters:
+    sapSiteCode:
+      displayName: sapSiteCode
+      description: unique sapSiteCode of the location
+      example: "0330"
+      required: true
+  get:
+    displayName: Get Location Hours
+    description: This will return an object of the location hours details
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/get-location-times-200.schema.json
+            example: !include responses/get-location-times-200.example.json
+

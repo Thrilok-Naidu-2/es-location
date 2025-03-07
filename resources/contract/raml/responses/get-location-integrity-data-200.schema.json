@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "type": "object",
+  "properties": {
+    "startTime": {
+      "type": "string"
+    },
+    "endTime": {
+      "type": "string"
+    },
+    "additionalLocationsInMongo": {
+      "type": "array"
+    },
+    "additionalLocationsInSap": {
+      "type": "array"
+    },
+    "additionalSapSiteCountInSap": {
+      "type": "array"
+    },
+    "additionalSapSiteCountInMongo": {
+      "type": "array"
+    },
+    "locationCountInMongo": {
+      "type": "number"
+    },
+    "sapSiteCountInMongo": {
+      "type": "number"
+    },
+    "sapSiteCountInSap": {
+      "type": "number"
+    },
+    "lastUpdatedSource": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "startTime",
+    "endTime",
+    "additionalLocationsInMongo",
+    "additionalLocationsInSap",
+    "additionalSapSiteCountInMongo",
+    "additionalSapSiteCountInSap"
+  ]
+}
