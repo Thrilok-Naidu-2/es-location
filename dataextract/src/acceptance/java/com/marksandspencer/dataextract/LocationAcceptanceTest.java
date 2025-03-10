@@ -55,7 +55,6 @@ public class LocationAcceptanceTest extends BaseExtractAcceptanceTests {
         return DATA_EXTRACT_PATH;
     }
 
-
     @Override
     protected String getResourceUrlHead() {
         return RESOURCE_URL_HEAD + "/" + containerName + "/" + blobName;

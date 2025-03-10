@@ -9,6 +9,7 @@ import io.micronaut.context.annotation.Property;
 import io.micronaut.context.annotation.Value;
 import io.micronaut.core.util.StringUtils;
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
+import io.micronaut.transaction.annotation.Transactional;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.ValidatableResponse;
 import jakarta.inject.Inject;
@@ -18,6 +19,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
+import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
@@ -31,7 +33,7 @@ import static org.hamcrest.Matchers.startsWith;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
-@MicronautTest()
+@MicronautTest(transactional = false)
 @Property(name = "micronaut.config-client.enabled", value = StringUtils.FALSE)
 public abstract class BaseExtractAcceptanceTests extends AcceptanceTestSetup {
 
@@ -81,7 +83,7 @@ public abstract class BaseExtractAcceptanceTests extends AcceptanceTestSetup {
 
     protected abstract int getEstimatedTimeToCreateInSec();
 
-    protected abstract void assertContentValues(ValidatableResponse blobContent);
+    protected abstract void assertContentValues(ValidatableResponse blobContent) throws IOException;
 
     protected abstract void createTestEntities();
 
@@ -92,7 +94,7 @@ public abstract class BaseExtractAcceptanceTests extends AcceptanceTestSetup {
 
     @BeforeEach
     public void setup() {
-        //deleteAll();
+        deleteAll();
         buildTestFixture();
     }
 
@@ -164,7 +166,7 @@ public abstract class BaseExtractAcceptanceTests extends AcceptanceTestSetup {
     }
 
     @Test
-    public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
+    public void shouldProvideValidBlobUrlInCompletedMessage() throws IOException {
         givenFirstExtract();
 
         startExtraction();
@@ -178,7 +180,7 @@ public abstract class BaseExtractAcceptanceTests extends AcceptanceTestSetup {
         ValidatableResponse blobContent =
                 when()
                         .get(sasUri)
-                .then()
+                        .then()
                         .statusCode(HTTP_CODE_OK)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getExtractContentSchemaJson()));
 

@@ -5,6 +5,7 @@ import io.micronaut.core.util.CollectionUtils;
 import io.micronaut.test.support.TestPropertyProvider;
 import org.junit.jupiter.api.TestInstance;
 import org.testcontainers.containers.GenericContainer;
+import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.utility.DockerImageName;
@@ -27,6 +28,7 @@ public class AcceptanceTestSetup implements TestPropertyProvider {
                 .withReuse(true)
                 .withStartupTimeout(Duration.of(60, SECONDS));
         mongoDBContainer.setPrivilegedMode(true);
+        mongoDBContainer.waitingFor(Wait.forListeningPort()); //subject to correction
         mongoDBContainer.start();
     }
 
