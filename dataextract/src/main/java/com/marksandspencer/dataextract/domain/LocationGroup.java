@@ -16,7 +16,6 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({"locationGroupId", "parentGroups"})
-//@MappedEntity("#{@applicationConfig.getLocationGroupCollection()}")
 @MappedEntity(value = "GlnLocationGroups")
 @Introspected
 @Serdeable.Serializable
@@ -24,7 +23,7 @@ import java.util.List;
 public class LocationGroup {
 
     @Id
-    @JsonProperty("ID")
+    //@JsonProperty("ID")  // subject to correction AT
     private String locationId;
 
     @JsonProperty
@@ -80,6 +79,9 @@ public class LocationGroup {
                 .toString();
     }
 
+    @Introspected
+    @Serdeable.Serializable
+    @Serdeable.Deserializable // subject to correction AT
     public static class ParentGroup {
 
         @JsonProperty
@@ -153,6 +155,10 @@ public class LocationGroup {
         }
     }
 
+
+    @Introspected
+    @Serdeable.Serializable
+    @Serdeable.Deserializable // subject to correction AT
     public static class Group {
 
         @JsonProperty

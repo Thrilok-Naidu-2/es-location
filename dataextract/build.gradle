@@ -81,6 +81,7 @@ dependencies {
 
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
 
+    acceptanceTestImplementation("org.skyscreamer:jsonassert:2.0-rc1")
     acceptanceTestImplementation("org.testcontainers:junit-jupiter:1.20.4")
 
 

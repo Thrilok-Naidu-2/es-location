@@ -1,10 +1,12 @@
 [
 
   {
-    "locationId": "1000000004397"
+    "locationId": "1000000004397",
+    "tradingHours": {}
   },
   {
-    "locationId": "1000000004398"
+    "locationId": "1000000004398",
+    "tradingHours": {}
   },
   {
     "locationId": "1000000004399",
