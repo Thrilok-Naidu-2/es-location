@@ -35,7 +35,7 @@ public class AcceptanceTestSetup implements TestPropertyProvider {
     @Override
     public @NonNull Map<String, String> getProperties() {
         return CollectionUtils.mapOf(
-                "mongodb.uri", String.format("mongodb://%s:%s/regDB", mongoDBContainer.getHost(), mongoDBContainer.getMappedPort(27017))
+                "mongodb.uri", String.format("mongodb://%s:%s/dev-es-0001", mongoDBContainer.getHost(), mongoDBContainer.getMappedPort(27017))
         );
     }
 }
