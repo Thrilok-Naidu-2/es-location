@@ -34,14 +34,6 @@ jobs:
           login-server: ${{env.acr-url}}
           username: ${{env.acr-username}}
           password: ${{env.acr-password}}
-      - name: Run unit and acceptance test prep
-        run: |
-          echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
-          echo "======================="
-          echo "${{env.data-extract-credentials}}" > /tmp/application-creds.yml
-          sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
-          cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
-          echo "======================="
       - name: ========== Run Unit Test Using Composite workflow ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
         with:
@@ -52,7 +44,7 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: test
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           GRADLE_OPTS: -Dorg.gradle.native=false
@@ -62,7 +54,6 @@ jobs:
           AZURE_SECRET_VALUE: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
           AZURE_VAULT_URL: ${{ secrets.AZ_NON_PROD_VAULT_URL}}
 
-      #==========================================================================================
       - name: ========== Run Acceptance Test Using Composite workflow ==========
         if: ${{ always() }}
         id: acceptanceTest
@@ -75,7 +66,7 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: acceptanceTest
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dregistry.password=${{env.acr-password}}
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET
         env:
           ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
           GRADLE_USER_HOME: ../git-repo/.gradle
