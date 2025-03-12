@@ -44,7 +44,6 @@ application {
     mainClass = "com.marksandspencer.dataextract.Application"
 }
 
-
 dependencies {
     annotationProcessor("io.micronaut:micronaut-http-validation")
     annotationProcessor("io.micronaut.serde:micronaut-serde-processor")
