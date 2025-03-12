@@ -1,0 +1,13 @@
+micronaut:
+  application:
+    name: es-location-service
+  config-client:
+    enabled: true
+azure:
+  credential:
+    client-secret:
+      client-id: ${AZURE_CLIENT_ID}
+      tenant-id: ${AZURE_TENANT_ID}
+      secret: ${AZURE_SECRET_VALUE}
+  key-vault:
+    vault-url: ${AZURE_VAULT_URL}
