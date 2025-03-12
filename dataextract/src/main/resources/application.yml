@@ -6,7 +6,7 @@ micronaut:
   data:
     mongodb:
       databaseName: dev-es-0001
-      collectionName: location-v2 #subject to correction
+      collectionName: location-v2
       locationTimesCollection: LocationTimes_v2
       locationGroupCollection: GlnLocationGroups
       locationGroupMasterCollectionName: LocationGroup
@@ -17,7 +17,7 @@ jackson:
     write-dates-as-timestamps: false
 
 mongodb:
-  uri: ${ES-MONGO-URI}
+  uri: ${ES_MONGO_URI}
 
 storage:
   blob:
@@ -47,6 +47,6 @@ storage:
       defaultEndPointProtocol: https
       accountName: esecpdevdataextractblob
       endPointSuffix: core.windows.net
-      accountKey: ${STORAGE-BLOB-ACCOUNT-KEY}
+      accountKey: ${STORAGE_BLOB_ACCOUNT_KEY}
 
 

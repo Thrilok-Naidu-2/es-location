@@ -40,6 +40,11 @@ tasks.processResources {
     }
 }
 
+application {
+    mainClass = "com.marksandspencer.dataextract.Application"
+}
+
+
 dependencies {
     annotationProcessor("io.micronaut:micronaut-http-validation")
     annotationProcessor("io.micronaut.serde:micronaut-serde-processor")
@@ -87,9 +92,6 @@ dependencies {
 
 }
 
-application {
-    mainClass = "com.marksandspencer.dataextract.Application"
-}
 java {
     sourceCompatibility = JavaVersion.toVersion("17")
     targetCompatibility = JavaVersion.toVersion("17")
