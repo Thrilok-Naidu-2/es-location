@@ -49,6 +49,6 @@ storage:
       defaultEndPointProtocol: https
       accountName: esecpdevdataextractblob
       endPointSuffix: core.windows.net
-      accountKey: ${STORAGE_BLOB_ACCOUNT_KEY}
+      accountKey: ${STORAGE-BLOB-ACCOUNT-KEY}
 
 
