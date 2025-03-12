@@ -17,7 +17,9 @@ jackson:
     write-dates-as-timestamps: false
 
 mongodb:
-  uri: ${ES_MONGO_URI}
+  uri: ${ES-DEV-MONGO-URI}
+  package-names:
+    - com.marksandspencer.dataextract.domain
 
 storage:
   blob:
