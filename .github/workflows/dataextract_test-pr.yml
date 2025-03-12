@@ -21,9 +21,9 @@ jobs:
           sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
           sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: pat-github,acr-url,acr-username,acr-password
+          secret_keys: pat-github,acr-url,acr-username,acr-password,ES-DEV-MONGO-URI,STORAGE-BLOB-ACCOUNT-KEY
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v4
         with:
@@ -53,6 +53,8 @@ jobs:
           AZURE_TENANT_ID: ${{ secrets.AZ_TENANT_ID_NPSP }}
           AZURE_SECRET_VALUE: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
           AZURE_VAULT_URL: ${{ secrets.AZ_NON_PROD_VAULT_URL}}
+          ES-DEV-MONGO-URI: ${{ env.ES-DEV-MONGO-URI }}
+          STORAGE-BLOB-ACCOUNT-KEY: ${{ env.STORAGE-BLOB-ACCOUNT-KEY }}
 
       - name: ========== Run Acceptance Test Using Composite workflow ==========
         if: ${{ always() }}
@@ -72,6 +74,7 @@ jobs:
           GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           GRADLE_OPTS: -Dorg.gradle.native=false
+          STORAGE-BLOB-ACCOUNT-KEY: ${{ env.STORAGE-BLOB-ACCOUNT-KEY }}
 
       - name: get test reports if any of the PR unit/acceptance tests fails
         if: ${{ failure() }}
