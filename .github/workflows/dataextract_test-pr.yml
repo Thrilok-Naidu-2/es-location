@@ -21,7 +21,7 @@ jobs:
           sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
           sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID }}
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github,acr-url,acr-username,acr-password
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
