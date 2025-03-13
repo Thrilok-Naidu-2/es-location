@@ -1,4 +1,8 @@
 
+micronaut:
+  server:
+    port: 9099
+
 mongodb:
   uri: ${ES-DEV-MONGO-URI}
   package-names:
