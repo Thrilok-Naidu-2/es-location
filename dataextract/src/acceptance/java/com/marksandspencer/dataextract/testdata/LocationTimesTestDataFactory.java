@@ -1,12 +1,29 @@
 package com.marksandspencer.dataextract.testdata;
 
-import com.marksandspencer.dataextract.domain.location.times.*;
+import com.marksandspencer.dataextract.domain.location.times.LocationTimes;
+import com.marksandspencer.dataextract.domain.location.times.OperationalTimesSchedule;
+import com.marksandspencer.dataextract.domain.location.times.ScheduleTimes;
+import com.marksandspencer.dataextract.domain.location.times.WeeklySchedule;
+import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleExceptionLocationTimes;
 
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.*;
+import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.base;
+import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.exception;
+import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.friday;
+import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.lastUpdated;
+import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.locationTimes;
+import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.monday;
+import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.saturday;
+import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.sunday;
+import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.thursday;
+import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.tradingHours;
+import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.tuesday;
+import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.validFrom;
+import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.validTo;
+import static com.marksandspencer.dataextract.testdata.LocationTimesFactory.wednesday;
 import static java.lang.String.valueOf;
 
 @SuppressWarnings({"MultipleStringLiterals"})

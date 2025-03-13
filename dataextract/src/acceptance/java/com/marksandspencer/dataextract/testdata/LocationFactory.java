@@ -1,9 +1,13 @@
 package com.marksandspencer.dataextract.testdata;
 
-import com.marksandspencer.dataextract.domain.*;
+import com.marksandspencer.dataextract.domain.Address;
+import com.marksandspencer.dataextract.domain.Facilities;
+import com.marksandspencer.dataextract.domain.Location;
+import com.marksandspencer.dataextract.domain.LocationEnums;
+import com.marksandspencer.dataextract.domain.LocationStatus;
+import com.marksandspencer.dataextract.domain.Telephone;
 
 import java.time.LocalDate;
-
 
 public class LocationFactory {
 

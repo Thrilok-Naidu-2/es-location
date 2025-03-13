@@ -7,6 +7,7 @@ import com.marksandspencer.dataextract.testdata.LocationTimesTestDataFactory;
 import io.micronaut.context.annotation.Value;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
+import jakarta.inject.Inject;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -21,12 +22,8 @@ import java.util.List;
 import static java.util.Arrays.asList;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
-//import static org.junit.Assert.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.skyscreamer.jsonassert.JSONAssert.assertEquals;
-
-import jakarta.inject.Inject;
-import org.testcontainers.shaded.org.apache.commons.io.FileUtils;
 
 public class LocationTimesAcceptanceTest extends BaseExtractAcceptanceTests {
 

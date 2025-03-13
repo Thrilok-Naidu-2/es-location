@@ -14,7 +14,10 @@ import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
 
-import static com.marksandspencer.dataextract.domain.status.ExtractStatus.*;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;

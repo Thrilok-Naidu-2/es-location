@@ -2,6 +2,7 @@ plugins {
     id("com.github.johnrengelman.shadow") version "8.1.1"
     id("io.micronaut.application") version "4.4.4"
     id("io.micronaut.aot") version "4.4.4"
+    id("checkstyle")
     id("com.google.cloud.tools.jib") version "3.4.4"
     id("com.marksandspencer.acceptance-test") version "7.3.3"
 }
@@ -24,6 +25,25 @@ run {
     // This line loads all command line arguments into gradle
     systemProperties = System.properties
 }
+
+checkstyle {
+    configFile = file("${rootDir}/config/checkstyle/checkstyle.xml")
+    // Change this boolean to see or not see violations in the console
+    showViolations true
+    // This fails the checkstyle if there are any warnings
+    maxWarnings = 0
+    // Change this to true to ignore warnings and continue the build, default:false
+    ignoreFailures false
+    // version of checkstyle to use. Gradle uses older version
+    toolVersion "10.12.4"
+    // Use own project checkstyle config, is found at the default checkstyle path config/checkstyle/checkstyle.xml
+}
+
+
+checkstyleMain.enabled = true
+checkstyleTest.enabled = true
+check.dependsOn checkstyleMain, checkstyleTest
+test.dependsOn checkstyleMain, checkstyleTest
 
 sourceSets {
     main {
@@ -49,7 +69,6 @@ dependencies {
     annotationProcessor("io.micronaut.serde:micronaut-serde-processor")
     annotationProcessor("io.micronaut.data:micronaut-data-document-processor")
 
-//    implementation("io.micronaut.serde:micronaut-serde-jackson")
     implementation("io.micronaut.azure:micronaut-azure-secret-manager")
     implementation("io.micronaut:micronaut-jackson-databind")
     implementation("io.micronaut:micronaut-runtime")
@@ -57,7 +76,6 @@ dependencies {
     implementation ("io.micronaut.data:micronaut-data-mongodb")
     implementation ("io.micronaut.mongodb:micronaut-mongo-sync:5.5.0")
     implementation("jakarta.xml.bind:jakarta.xml.bind-api:4.0.2")
-//    implementation("org.mongodb:mongo-java-driver:3.12.14")
     implementation("org.apache.commons:commons-collections4:4.5.0-M2")
     implementation("jakarta.servlet:jakarta.servlet-api:6.1.0")
     implementation("com.marksandspencer:blob-framework:1.0.8")
@@ -118,9 +136,9 @@ acceptanceTest {
     dependsOn tasks.processResources
     systemProperties = System.properties
     useJUnitPlatform()
-//    checkstyleAcceptanceTest.enabled = true
-//    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
-//    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
 
 graalvmNative.toolchainDetection = false

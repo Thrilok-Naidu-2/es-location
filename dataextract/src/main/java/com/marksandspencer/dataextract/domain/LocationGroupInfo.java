@@ -4,12 +4,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.marksandspencer.dataextract.domain.group.enums.ParentGroupID;
 import io.micronaut.core.annotation.Introspected;
+import io.micronaut.data.annotation.Id;
 import io.micronaut.serde.annotation.Serdeable;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-
-import io.micronaut.data.annotation.Id;
 
 import java.util.List;
 

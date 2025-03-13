@@ -1,6 +1,11 @@
 package com.marksandspencer.dataextract.testdata;
 
-import com.marksandspencer.dataextract.domain.location.times.*;
+import com.marksandspencer.dataextract.domain.location.times.LocationTimes;
+import com.marksandspencer.dataextract.domain.location.times.OperationalTimesSchedule;
+import com.marksandspencer.dataextract.domain.location.times.ScheduleTimes;
+import com.marksandspencer.dataextract.domain.location.times.WeeklySchedule;
+import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleExceptionLocationTimes;
+import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleForExceptionLocationTimes;
 
 import java.time.Instant;
 import java.time.LocalDate;

@@ -2,8 +2,8 @@ package com.marksandspencer.dataextract.domain.location.times;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.micronaut.core.annotation.Introspected;
-import io.micronaut.data.annotation.MappedEntity;
 import io.micronaut.data.annotation.Id;
+import io.micronaut.data.annotation.MappedEntity;
 import io.micronaut.serde.annotation.Serdeable;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -44,10 +44,6 @@ public class LocationTimes {
     public void setTradingHours(final OperationalTimesSchedule tradingHours) {
         this.tradingHours = isAnyTimeSet(tradingHours) ? tradingHours : new OperationalTimesSchedule();
     }
-
-//    public void setTradingHours(final OperationalTimesSchedule tradingHours) {
-//        this.tradingHours = isAnyTimeSet(tradingHours) ? tradingHours : null;
-//    }
 
     private static boolean isAnyTimeSet(final OperationalTimesSchedule tradingHours) {
         return tradingHours != null && (tradingHours.getBase() != null || tradingHours.getExceptions() != null);

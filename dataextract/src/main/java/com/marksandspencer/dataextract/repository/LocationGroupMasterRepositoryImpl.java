@@ -3,11 +3,14 @@ package com.marksandspencer.dataextract.repository;
 import com.marksandspencer.dataextract.domain.LocationGroup;
 import com.marksandspencer.dataextract.domain.LocationGroupInfo;
 import com.marksandspencer.dataextract.domain.group.enums.ParentGroupID;
-import com.mongodb.client.*;
+import com.mongodb.client.AggregateIterable;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.MongoDatabase;
+import io.micronaut.context.annotation.Value;
 import io.micronaut.data.mongodb.annotation.MongoRepository;
 import jakarta.inject.Inject;
 import org.bson.Document;
-import io.micronaut.context.annotation.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
