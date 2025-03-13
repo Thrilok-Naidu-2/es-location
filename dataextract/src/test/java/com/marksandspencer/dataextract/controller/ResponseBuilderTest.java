@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-@MicronautTest
+//@MicronautTest
 public class ResponseBuilderTest {
 
     private static final String EXTRACT_NAME = "anyExtractName";
