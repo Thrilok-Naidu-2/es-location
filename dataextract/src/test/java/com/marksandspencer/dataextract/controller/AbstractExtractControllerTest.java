@@ -41,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
-@MicronautTest
+//@MicronautTest
 public abstract class AbstractExtractControllerTest {
 
     protected static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
