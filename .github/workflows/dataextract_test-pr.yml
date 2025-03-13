@@ -43,7 +43,7 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: test
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dmongo.uri=$ES_DEV_MONGO_URI -Dstorage.blob.account.accountKey=$STORAGE_BLOB_ACCOUNT_KEY
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           GRADLE_OPTS: -Dorg.gradle.native=false
