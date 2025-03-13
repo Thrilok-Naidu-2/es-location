@@ -18,7 +18,7 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
-@MicronautTest
+//@MicronautTest
 public class DataExtractServiceTest {
 
     //@Mock

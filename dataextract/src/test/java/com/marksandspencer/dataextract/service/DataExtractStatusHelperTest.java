@@ -18,7 +18,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
-@MicronautTest
+//@MicronautTest
 public class DataExtractStatusHelperTest {
 
     private static final Instant EXTRACT_TIME = Instant.now();

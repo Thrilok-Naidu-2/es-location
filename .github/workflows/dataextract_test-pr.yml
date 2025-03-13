@@ -56,25 +56,25 @@ jobs:
           STORAGE_BLOB_ACCOUNT_KEY: ${{env.STORAGE-BLOB-ACCOUNT-KEY}}
           ES-DEV-MONGO-URI: ${{ env.ES-DEV-MONGO-URI }}
 
-#      - name: ========== Run Acceptance Test Using Composite workflow ==========
-#        if: ${{ always() }}
-#        id: acceptanceTest
-#        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
-#        with:
-#          build_file_path: ./git-repo/${{env.APP_NAME}}
-#          build_file_name: gradlew
-#          build_tool: gradle
-#          jdk_version: 17
-#          settings_file_path: .
-#          settings_file_name: settings.gradle
-#          build_phases: acceptanceTest
-#          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dstorage.blob.account.accountKey=$STORAGE_BLOB_ACCOUNT_KEY
-#        env:
-#          ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
-#          GRADLE_USER_HOME: ../git-repo/.gradle
-#          REPO_MANAGER_SECRET: ${{env.pat-github}}
-#          GRADLE_OPTS: -Dorg.gradle.native=false
-#          STORAGE_BLOB_ACCOUNT_KEY: ${{env.STORAGE-BLOB-ACCOUNT-KEY}}
+      - name: ========== Run Acceptance Test Using Composite workflow ==========
+        if: ${{ always() }}
+        id: acceptanceTest
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
+        with:
+          build_file_path: ./git-repo/${{env.APP_NAME}}
+          build_file_name: gradlew
+          build_tool: gradle
+          jdk_version: 17
+          settings_file_path: .
+          settings_file_name: settings.gradle
+          build_phases: acceptanceTest
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dstorage.blob.account.accountKey=$STORAGE_BLOB_ACCOUNT_KEY
+        env:
+          ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
+          GRADLE_USER_HOME: ../git-repo/.gradle
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
+          GRADLE_OPTS: -Dorg.gradle.native=false
+          STORAGE_BLOB_ACCOUNT_KEY: ${{env.STORAGE-BLOB-ACCOUNT-KEY}}
 
       - name: get test reports if any of the PR unit/acceptance tests fails
         if: ${{ failure() }}

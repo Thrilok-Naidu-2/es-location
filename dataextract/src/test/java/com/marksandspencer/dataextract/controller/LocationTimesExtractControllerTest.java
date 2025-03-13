@@ -6,7 +6,7 @@ import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
 import jakarta.inject.Inject;
 import org.junit.jupiter.api.Test;
 
-@MicronautTest
+//@MicronautTest
 public class LocationTimesExtractControllerTest extends AbstractExtractControllerTest {
 
     private static final String LOCATION_TIMES_DATAEXTRACT_PATH = "/api/locations/v1/dataextract/times";

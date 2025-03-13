@@ -13,7 +13,7 @@ import java.time.temporal.ChronoUnit;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 
-@MicronautTest
+//@MicronautTest
 public class ExtractTimeUtilsTest {
 
     private static final int EXTRACT_INTERVAL = 5;

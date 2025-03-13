@@ -28,7 +28,7 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
-@MicronautTest
+//@MicronautTest
 public class DataExtractorLocationGroupAsyncTest {
 
     private static final String JSON_FILE_PATH = "jsonFilePath";

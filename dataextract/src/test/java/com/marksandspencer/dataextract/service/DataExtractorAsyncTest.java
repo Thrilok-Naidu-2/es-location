@@ -26,7 +26,7 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
-@MicronautTest
+//@MicronautTest
 public class DataExtractorAsyncTest {
 
     private static final String JSON_FILE_PATH = "jsonFilePath";
