@@ -3,21 +3,14 @@ package com.marksandspencer.dataextract.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-//import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-//import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.dataextract.utils.json.serializer.CustomLocalDateIsoDeserializer;
-import com.marksandspencer.dataextract.utils.json.serializer.CustomLocalDateIsoSerializer;
 import io.micronaut.core.annotation.Introspected;
-import io.micronaut.data.annotation.Id;
-import io.micronaut.data.annotation.MappedEntity;
 import io.micronaut.serde.annotation.Serdeable;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+
 import java.time.LocalDate;
 
 
@@ -33,7 +26,6 @@ import java.time.LocalDate;
         "blockToDate"
         })
 @XmlRootElement(name = "locationStatus")
-//@MappedEntity("LocationStatus")
 @Introspected
 @Serdeable.Serializable
 @Serdeable.Deserializable
@@ -43,13 +35,9 @@ public class LocationStatus {
     private String blockingReason;
 
     @JsonProperty
-    //@JsonSerialize(as = CustomLocalDateIsoSerializer.class)
-    //@JsonDeserialize(as = CustomLocalDateIsoDeserializer.class)
     private LocalDate blockFromDate;
 
     @JsonProperty
-    //@JsonSerialize(as = CustomLocalDateIsoSerializer.class)
-//    @JsonDeserialize(as = CustomLocalDateIsoDeserializer.class)
     private LocalDate blockToDate;
 
     public String getBlockingReason() {

@@ -7,9 +7,6 @@ import jakarta.inject.Singleton;
 @Singleton
 public class ApplicationConfig {
 
-//******    @Value("${location.uuid.key:x-transaction-id}")
-//****    private String appUuidKey;
-
     public static String staticDataExtractStatusCollectionName;
 
     /**
@@ -73,15 +70,5 @@ public class ApplicationConfig {
     public void setLocationGroupMasterCollectionName(String locationGroupMasterCollectionName) {
         this.locationGroupMasterCollectionName = locationGroupMasterCollectionName;
     }
-
-/*    @Singleton
-    public FilterRegistrationBean<LoggingFilter> filterBean() {
-        final FilterRegistrationBean<LoggingFilter> filterRegBean = new FilterRegistrationBean<>();
-        filterRegBean.setFilter(new LoggingFilter(appUuidKey, true));
-        filterRegBean.addUrlPatterns("/api/locations/v1/*");
-        filterRegBean.setEnabled(Boolean.TRUE);
-        filterRegBean.setName("Requestloggingfilter");
-        return filterRegBean;
-    }*/
 
 }

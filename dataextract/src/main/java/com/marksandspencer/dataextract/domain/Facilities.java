@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract.domain;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -8,7 +7,6 @@ import io.micronaut.core.annotation.Introspected;
 import io.micronaut.serde.annotation.Serdeable;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.bson.codecs.pojo.annotations.BsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
@@ -137,14 +135,6 @@ public class Facilities {
     public void setClothingAndHome(Boolean clothingAndHome) {
         this.clothingAndHome = clothingAndHome;
     }
-
-//    public Boolean getCH() {
-//        return cH;
-//    }
-//
-//    public void setCH(Boolean cH) {
-//        this.cH = cH;
-//    }
 
 
     @Override

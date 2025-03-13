@@ -1,12 +1,6 @@
 package com.marksandspencer.dataextract.domain.location.times;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-//import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
-//import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
-import com.marksandspencer.dataextract.utils.json.serializer.CustomLocalDateIsoDeserializer;
-import com.marksandspencer.dataextract.utils.json.serializer.CustomLocalDateIsoSerializer;
 import io.micronaut.core.annotation.Introspected;
 import io.micronaut.serde.annotation.Serdeable;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -20,13 +14,8 @@ import java.time.LocalDate;
 @Serdeable.Deserializable
 public class WeeklyScheduleExceptionLocationTimes {
 
-    //subject to correction
-//    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-//    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate validFrom;
 
-//    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-//    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate validTo;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)

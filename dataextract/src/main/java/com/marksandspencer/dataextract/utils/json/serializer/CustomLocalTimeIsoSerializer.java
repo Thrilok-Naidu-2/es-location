@@ -16,7 +16,6 @@ public class CustomLocalTimeIsoSerializer extends JsonSerializer<LocalTime> {
 
     @Override
     public void serialize(final LocalTime value, JsonGenerator gen, final SerializerProvider serializers) throws IOException {
-        //LocalTime.toString() provides the ISO-8601 format by contract
         gen.writeString(value.toString());
     }
 }

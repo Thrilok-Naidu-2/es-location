@@ -1,12 +1,9 @@
 package com.marksandspencer.dataextract.domain.response;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-//import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
-//import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import io.micronaut.serde.annotation.Serdeable;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -28,12 +25,9 @@ public class OngoingResponse implements DataExtractResponse {
     @JsonProperty
     private final String resourceUrl;
 
-    //**@JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonProperty
-    //@JsonFormat(timezone = "UTC") //subject to correction
     private final Instant started;
 
-    //**@JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonProperty
     private final Instant expected;
 

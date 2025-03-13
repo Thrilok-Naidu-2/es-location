@@ -23,7 +23,6 @@ import java.util.List;
 public class LocationGroup {
 
     @Id
-    //@JsonProperty("ID")  // subject to correction AT
     private String locationId;
 
     @JsonProperty
@@ -81,7 +80,7 @@ public class LocationGroup {
 
     @Introspected
     @Serdeable.Serializable
-    @Serdeable.Deserializable // subject to correction AT
+    @Serdeable.Deserializable
     public static class ParentGroup {
 
         @JsonProperty
@@ -158,7 +157,7 @@ public class LocationGroup {
 
     @Introspected
     @Serdeable.Serializable
-    @Serdeable.Deserializable // subject to correction AT
+    @Serdeable.Deserializable
     public static class Group {
 
         @JsonProperty

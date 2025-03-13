@@ -30,7 +30,7 @@ public class DataExtractServiceImpl implements DataExtractService {
     @Override
     public DataExtractStatus extractData() {
 
-        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus(); //d-3
+        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
         logger.debug("Extract status at the current data extract request: {}", dataExtractStatus);
 
         if (statusHelper.needNewExtract(dataExtractStatus)) {
@@ -57,7 +57,7 @@ public class DataExtractServiceImpl implements DataExtractService {
         logger.debug("Setting extract status to {}", STARTED);
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(STARTED);
 
-        asyncExtractor.startFullDataExtractAsync(/*dataExtractStatus*/ /*remove later*/); //d-7
+        asyncExtractor.startFullDataExtractAsync();
         logger.debug("testing: " + dataExtractStatus);
 
         return dataExtractStatus;

@@ -1,9 +1,8 @@
 package com.marksandspencer.dataextract.domain.status;
 
-import io.micronaut.core.annotation.Generated;
-import io.micronaut.core.annotation.Indexed;
 import io.micronaut.core.annotation.Introspected;
-import io.micronaut.data.annotation.*;
+import io.micronaut.data.annotation.Id;
+import io.micronaut.data.annotation.MappedEntity;
 import io.micronaut.serde.annotation.Serdeable;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -13,8 +12,6 @@ import java.time.Instant;
 
 @Introspected
 @Serdeable
-//@MappedEntity(value = "#{ T(com.marksandspencer.dataextract.configuration.ApplicationConfig).getDataExtractStatusCollectionName()}")
-//@MappedEntity(value = "DataExtractStatus-v2")
 @MappedEntity(value = "StandAloneDataExtractStatus")
 public class DataExtractStatus {
 
@@ -25,26 +22,13 @@ public class DataExtractStatus {
     }
 
     @Id
-//    @GeneratedValue
-//    @MappedProperty(value = "_id")
     private ObjectId id;
 
-    //    @MappedProperty(value = "extractName")
     private String extractName;
 
-//    @MappedProperty(value = "extractTime")
     private Instant extractTime;
 
-//    @MappedProperty(value = "extractStatus")
     private ExtractStatus extractStatus;
-
-//    public String getId() {
-//        return id;
-//    }
-//
-//    public void setId(final String id) {
-//        this.id = id;
-//    }
 
     public ObjectId getId() {
         return id;

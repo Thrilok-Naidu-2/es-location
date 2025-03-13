@@ -5,8 +5,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import io.micronaut.core.annotation.Introspected;
 import io.micronaut.data.annotation.Id;
-import io.micronaut.data.annotation.MappedEntity;
-import io.micronaut.data.annotation.MappedProperty;
 import io.micronaut.serde.annotation.Serdeable;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
@@ -28,7 +26,6 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
         "addressLine"
         })
 @XmlRootElement(name = "address")
-//@MappedEntity("Address")
 @Introspected
 @Serdeable.Serializable
 @Serdeable.Deserializable
@@ -36,32 +33,19 @@ public class Address {
 
     @Id
     @JsonProperty
-    //@MappedProperty(value = "_id")
     private String addressId;
 
     @JsonProperty
-    //@MappedProperty(value = "city")
     private String city;
 
     @JsonProperty
-    //@MappedProperty(value = "postcode")
     private String postcode;
 
     @JsonProperty
-    //@MappedProperty(value = "country")
     private String country;
 
     @JsonProperty
-    //@MappedProperty(value = "addressLine")
     private String addressLine;
-
-//    public String getAddressId() {
-//        return addressId;
-//    }
-//
-//    public void setAddressId(String addressId) {
-//        this.addressId = addressId;
-//    }
 
     public String getCity() {
         return city;

@@ -4,12 +4,6 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import io.micronaut.core.annotation.NonNull;
-import jakarta.inject.Inject;
-import jakarta.inject.Singleton;
-import org.bson.Document;
-
-import java.util.Optional;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
@@ -30,7 +24,7 @@ public class DataExtractStatusHelper {
     }
 
     public DataExtractStatus getDataExtractStatus() {
-        return dataExtractStatusRepository.findByExtractName(extractName); //d-4
+        return dataExtractStatusRepository.findByExtractName(extractName);
     }
 
     public DataExtractStatus setExtractionStatus(ExtractStatus status) {
@@ -40,8 +34,6 @@ public class DataExtractStatusHelper {
         }
         dataExtractStatus.setExtractStatus(status);
         dataExtractStatus.setExtractTime(extractTimeUtils.getCurrentTime());
-
-//        dataExtractStatusRepository.save(dataExtractStatus); //d-6
 
         if (dataExtractStatus.getId() != null) {
             dataExtractStatusRepository.update(dataExtractStatus);

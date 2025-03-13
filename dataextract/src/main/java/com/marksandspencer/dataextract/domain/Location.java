@@ -2,16 +2,11 @@ package com.marksandspencer.dataextract.domain;
 
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-//import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-//import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.dataextract.utils.json.serializer.CustomLocalDateIsoSerializer;
 import io.micronaut.core.annotation.Introspected;
-import io.micronaut.data.annotation.MappedEntity;
 import io.micronaut.data.annotation.Id;
+import io.micronaut.data.annotation.MappedEntity;
 import io.micronaut.data.annotation.MappedProperty;
 import io.micronaut.serde.annotation.Serdeable;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -52,7 +47,6 @@ import java.util.List;
         "hfssDate",
         "stockMaintainInd"
         })
-//@MappedEntity("Location_v1_devkafka_2")
 @MappedEntity("location-v2")
 @Introspected
 @Serdeable.Serializable
@@ -65,137 +59,98 @@ public class Location {
     private String locationId;
 
     @JsonProperty
-    //@MappedProperty(value = "sapSiteCode")
     private String sapSiteCode;
 
     @JsonProperty
-    //@MappedProperty(value = "locationOpeningDate")
-    //@JsonSerialize(as = CustomLocalDateIsoSerializer.class)
     private LocalDate locationOpeningDate;
 
     @JsonProperty
-    //@MappedProperty(value = "locationClosingDate")
-    //@JsonSerialize(as = CustomLocalDateIsoSerializer.class)
     private LocalDate locationClosingDate;
 
     @JsonProperty
-    //@MappedProperty(value = "timeZoneOffset")
     private String timeZoneOffset;
 
     @JsonProperty
-    //@MappedProperty(value = "currencyCode")
     private String currencyCode;
 
     @JsonProperty
-    //@MappedProperty(value = "language")
     private String language;
 
     @JsonProperty
-    //@MappedProperty(value = "locationOpenForDeliveriesDate")
-    //@JsonSerialize(as = CustomLocalDateIsoSerializer.class)
     private LocalDate locationOpenForDeliveriesDate;
 
     @JsonProperty
-    //@MappedProperty(value = "locationManagerId")
     private String locationManagerId;
 
     @JsonProperty
-    //@MappedProperty(value = "locationStatus")
     private LocationStatus locationStatus;
 
     @JsonProperty
-    //@MappedProperty(value = "locationName")
     private String locationName;
 
     @JsonProperty
-    //@MappedProperty(value = "latitude")
     private String latitude;
 
     @JsonProperty
-    //@MappedProperty(value = "longitude")
     private String longitude;
 
     @JsonProperty
-    //@MappedProperty(value = "locationDescription")
     private String locationDescription;
 
     @JsonProperty
-    //@MappedProperty(value = "telephone")
     private Telephone telephone;
 
     @JsonProperty
-    //@MappedProperty(value = "email")
     private Email email;
 
     @JsonProperty
-    //@MappedProperty(value = "address")
     private Address address;
 
     @JsonProperty
-    //@MappedProperty(value = "locationProfile")
     private LocationEnums.LocationProfile locationProfile;
 
     @JsonProperty
-    //@MappedProperty(value = "locationCategory")
     private LocationEnums.LocationCategory locationCategory;
 
     @JsonProperty
-    //@MappedProperty(value = "legacyShortDesc")
     private String legacyShortDesc;
 
     @JsonProperty
-    //@MappedProperty(value = "facilities")
     private Facilities facilities;
 
     @JsonProperty
-    //@MappedProperty(value = "salesOrganisation")
     private String salesOrganisation;
 
     @JsonProperty
-    //@MappedProperty(value = "distributionChannel")
     private String distributionChannel;
 
     @JsonProperty
-    //@MappedProperty(value = "priceList")
     private String priceList;
 
     @JsonProperty
-    //@MappedProperty(value = "hfssFlag")
     private String hfssFlag;
 
     @JsonProperty
-    //@MappedProperty(value = "hfssDate")
-    //@JsonSerialize(as = CustomLocalDateIsoSerializer.class)
     private LocalDate hfssDate;
 
     @JsonProperty
-    //@MappedProperty(value = "operatorId")
     private String operatorId;
 
     @JsonProperty("cHType")
-    //@MappedProperty(value = "cHType")
     private LocationEnums.CHType clothingAndHomeType;
 
     @JsonProperty
-    //@MappedProperty(value = "foodType")
     private LocationEnums.FoodType foodType;
 
     @JsonProperty
-    //@MappedProperty(value = "locationType")
     private LocationEnums.LocationType locationType;
 
     @JsonProperty
-    //@MappedProperty(value = "stockMaintainInd")
     private List<StockMaintainIndicator> stockMaintainInd;
 
     public String getLocationId() {
         return locationId;
     }
-
-    //subject to review
-//    public void setLocationId(final String locationId) {
-//        this.locationId = locationId;
-//    }
 
     public void setLocationId(String locationId) {
         this.locationId = locationId;

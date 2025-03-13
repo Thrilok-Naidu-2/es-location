@@ -1,12 +1,6 @@
 package com.marksandspencer.dataextract.domain.location.times;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-//import com.marksandspencer.utils.json.serializer.CustomLocalTimeIsoDeserializer;
-//import com.marksandspencer.utils.json.serializer.CustomLocalTimeIsoSerializer;
-import com.marksandspencer.dataextract.utils.json.serializer.CustomLocalTimeIsoDeserializer;
-import com.marksandspencer.dataextract.utils.json.serializer.CustomLocalTimeIsoSerializer;
 import io.micronaut.core.annotation.Introspected;
 import io.micronaut.serde.annotation.Serdeable;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -19,14 +13,9 @@ import java.time.LocalTime;
 @Serdeable.Serializable
 @Serdeable.Deserializable
 public class ScheduleTimes {
-
-    //@JsonSerialize(using = CustomLocalTimeIsoSerializer.class)
-    //@JsonDeserialize(using = CustomLocalTimeIsoDeserializer.class)
     @JsonFormat(pattern = "HH:mm")
     private LocalTime start;
 
-    //@JsonSerialize(using = CustomLocalTimeIsoSerializer.class)
-    //@JsonDeserialize(using = CustomLocalTimeIsoDeserializer.class)
     @JsonFormat(pattern = "HH:mm")
     private LocalTime end;
 

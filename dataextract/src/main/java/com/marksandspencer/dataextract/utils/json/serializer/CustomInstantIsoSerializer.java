@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.utils.json.serializer;
 
 import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 
@@ -20,7 +19,7 @@ public class CustomInstantIsoSerializer extends StdSerializer<Instant> {
     }
 
     @Override
-    public void serialize(final Instant value, final JsonGenerator gen, final SerializerProvider serializers) throws IOException, JsonProcessingException {
+    public void serialize(final Instant value, final JsonGenerator gen, final SerializerProvider serializers) throws IOException {
         //Instant.toString() provides the ISO-8601 format by contract
         gen.writeString(value.toString());
     }

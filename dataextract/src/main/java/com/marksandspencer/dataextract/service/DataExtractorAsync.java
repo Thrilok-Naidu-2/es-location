@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
@@ -9,13 +8,10 @@ import io.micronaut.data.repository.PageableRepository;
 import io.micronaut.scheduling.annotation.Async;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-//import org.springframework.scheduling.annotation.Async;
-//import org.springframework.scheduling.annotation.AsyncResult;
 
 import java.io.Serializable;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Future;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
@@ -48,12 +44,11 @@ public class DataExtractorAsync<T> {
     }
 
     @Async
-    public CompletableFuture<String> startFullDataExtractAsync(/*DataExtractStatus dataExtractStatus*/ /*remove later*/) {
+    public CompletableFuture<String> startFullDataExtractAsync() {
         //Please note that the STARTED status need to be set by the client before calling this method.
         //The reason is to be able to return the right status and timing information in the response to the client
         //that would not be easily achievable if the status is set in this method.
         try {
-//            logger.debug(String.valueOf(dataExtractStatus)); //remove later
             logger.debug("Getting all documents for extract");
             final List<T> entities = repository.findAll();
 
@@ -63,13 +58,9 @@ public class DataExtractorAsync<T> {
             logger.debug("Uploading JSON file to blob store");
             blobManager.uploadFileAndWaitForCompletion(jsonExtract, WAITING_TIME_MS, SLEEPING_TIME_MS);
 
-//            logger.debug(String.valueOf(dataExtractStatus)); //remove later
             logger.debug("Setting extract status to {}", COMPLETED);
 
-            // subject to correction
             statusHelper.setExtractionStatus(COMPLETED);
-//            statusHelper.setExtractionStatusIfCompleted(COMPLETED, dataExtractStatus.getId()); //remove later
-//            logger.debug(String.valueOf(dataExtractStatus)); //remove later
 
             logger.info("Extract uploaded. Number of documents in the extract : {}", entities.size());
 
@@ -81,13 +72,9 @@ public class DataExtractorAsync<T> {
             );
         } catch (Exception exception) {
             setExtractionStatusIgnoreError(FAILED);
-            // changed to fix test failures in DataExtractorAsyncTest
-//            return CompletableFuture.failedFuture(
-//                    new NoExtractCreatedException("Extraction failed for `" + statusHelper.getExtractName() + "`: " + exception.getMessage())
-//            );
             throw new NoExtractCreatedException("Extraction failed for `" + statusHelper.getExtractName() + "`: " + exception.getMessage());
         }
-//        logger.debug(String.valueOf(dataExtractStatus)); //remove later
+
         return CompletableFuture.completedFuture("");
     }
 

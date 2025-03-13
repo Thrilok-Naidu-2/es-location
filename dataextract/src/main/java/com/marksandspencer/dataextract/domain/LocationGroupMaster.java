@@ -13,7 +13,6 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.bson.codecs.pojo.annotations.BsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-//***@MappedEntity("#{@applicationConfig.getLocationGroupMasterCollectionName()}")
 @MappedEntity(value = "LocationGroup")
 @Introspected
 @Serdeable.Serializable

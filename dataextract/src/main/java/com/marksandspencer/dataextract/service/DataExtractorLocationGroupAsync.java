@@ -9,11 +9,8 @@ import com.marksandspencer.dataextract.repository.LocationGroupRepository;
 import io.micronaut.scheduling.annotation.Async;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-//import org.springframework.scheduling.annotation.Async;
-//import org.springframework.scheduling.annotation.AsyncResult;
 
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Future;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
@@ -61,10 +58,6 @@ public class DataExtractorLocationGroupAsync extends DataExtractorAsync {
         } catch (Exception exception) {
             logger.debug(STATUS, FAILED);
             setExtractionStatusIgnoreError(FAILED);
-            // changed to fix test failures in DataExtractorLocationGroupAsyncTest
-//            return CompletableFuture.failedFuture(
-//                    new NoExtractCreatedException("Extraction failed for `" + statusHelper.getExtractName() + "`: " + exception.getMessage())
-//            );
             throw new NoExtractCreatedException("Extraction failed for `" + statusHelper.getExtractName() + "`" + exception.getMessage());
         }
 

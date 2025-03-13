@@ -2,7 +2,6 @@ package com.marksandspencer.dataextract.domain;
 
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.marksandspencer.dataextract.utils.logging.LoggingConstants;
-//import com.marksandspencer.utils.logging.LoggingConstants;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -20,7 +19,7 @@ public class LocationEnums {
 
         private final String value;
 
-        private static final Map<String, LocationCategory> CONSTANTS = new HashMap<String, LocationCategory>();
+        private static final Map<String, LocationCategory> CONSTANTS = new HashMap<>();
 
         static {
             for (LocationCategory c : values()) {
