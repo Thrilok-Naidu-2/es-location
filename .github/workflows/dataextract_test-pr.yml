@@ -22,7 +22,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: pat-github,acr-url,acr-username,acr-password,STORAGE-BLOB-ACCOUNT-KEY,ES-DEV-MONGO-URI
+          secret_keys: pat-github,acr-url,acr-username,acr-password,STORAGE-BLOB-ACCOUNT-KEY
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v4
         with:
@@ -43,7 +43,7 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: test
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dmongo.uri=$ES_DEV_MONGO_URI -Dstorage.blob.account.accountKey=$STORAGE_BLOB_ACCOUNT_KEY
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           GRADLE_OPTS: -Dorg.gradle.native=false
@@ -52,9 +52,6 @@ jobs:
           AZURE_TENANT_ID: ${{ secrets.AZ_TENANT_ID_NPSP }}
           AZURE_SECRET_VALUE: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
           AZURE_VAULT_URL: ${{ secrets.AZ_NON_PROD_VAULT_URL}}
-          ES_DEV_MONGO_URI: ${{ env.ES-DEV-MONGO-URI }}
-          STORAGE_BLOB_ACCOUNT_KEY: ${{env.STORAGE-BLOB-ACCOUNT-KEY}}
-          ES-DEV-MONGO-URI: ${{ env.ES-DEV-MONGO-URI }}
 
       - name: ========== Run Acceptance Test Using Composite workflow ==========
         if: ${{ always() }}
