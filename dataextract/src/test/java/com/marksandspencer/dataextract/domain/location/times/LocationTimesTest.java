@@ -1,14 +1,11 @@
 package com.marksandspencer.dataextract.domain.location.times;
 
-import com.marksandspencer.dataextract.domain.location.times.LocationTimes;
-import com.marksandspencer.dataextract.domain.location.times.OperationalTimesSchedule;
-import com.marksandspencer.dataextract.domain.location.times.WeeklySchedule;
-import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleExceptionLocationTimes;
 import org.junit.jupiter.api.Test;
 
 import static java.time.Instant.now;
 import static java.util.Arrays.asList;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class LocationTimesTest {
 
@@ -16,8 +13,6 @@ public class LocationTimesTest {
     public void tradingHoursIsSetToNullIfNull_constructor() {
 
         OperationalTimesSchedule setTradingHours = getTradingHoursAfterSetViaConstructor(null);
-
-        //assertNull(setTradingHours);
 
         assertNull(setTradingHours.getBase());
         assertNull(setTradingHours.getLastUpdated());
@@ -28,8 +23,6 @@ public class LocationTimesTest {
     public void tradingHoursIsSetToNullIfNull_setter() {
 
         OperationalTimesSchedule setTradingHours = getTradingHoursAfterSetViaSetter(null);
-
-        //assertNull(setTradingHours);
 
         assertNull(setTradingHours.getBase());
         assertNull(setTradingHours.getLastUpdated());
@@ -43,8 +36,6 @@ public class LocationTimesTest {
 
         OperationalTimesSchedule setTradingHours = getTradingHoursAfterSetViaConstructor(tradingHours);
 
-        //assertNull(setTradingHours);
-
         assertNull(setTradingHours.getBase());
         assertNull(setTradingHours.getLastUpdated());
         assertNull(setTradingHours.getExceptions());
@@ -56,8 +47,6 @@ public class LocationTimesTest {
         OperationalTimesSchedule tradingHours = new OperationalTimesSchedule(now(), null, null);
 
         OperationalTimesSchedule setTradingHours = getTradingHoursAfterSetViaSetter(tradingHours);
-
-        //assertNull(setTradingHours);
 
         assertNull(setTradingHours.getBase());
         assertNull(setTradingHours.getLastUpdated());

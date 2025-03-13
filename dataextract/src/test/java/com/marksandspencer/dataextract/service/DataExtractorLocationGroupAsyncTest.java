@@ -2,21 +2,17 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.domain.LocationGroup;
 import com.marksandspencer.dataextract.domain.LocationGroupInfo;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
 import com.marksandspencer.dataextract.repository.LocationGroupMasterGroupingRepository;
 import com.marksandspencer.dataextract.repository.LocationGroupRepository;
 import com.marksandspencer.dataextract.testdata.TestDataFactory;
-import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
-import jakarta.inject.Inject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 import org.mockito.InOrder;
-import org.mockito.Mock;
 import org.mockito.Mockito;
 
 import java.io.IOException;
@@ -28,7 +24,6 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
-//@MicronautTest
 public class DataExtractorLocationGroupAsyncTest {
 
     private static final String JSON_FILE_PATH = "jsonFilePath";
@@ -37,19 +32,14 @@ public class DataExtractorLocationGroupAsyncTest {
 
     private LocationGroupRepository locationGroupRepository = mock(LocationGroupRepository.class);
 
-    //@Mock
     private LocationGroupMasterGroupingRepository locationGroupMasterGroupingRepository = mock(LocationGroupMasterGroupingRepository.class);
 
-    //@Mock
     private BlobManager blobManager = mock(BlobManager.class);
 
-    //@Mock
     private ExtractUtility extractUtility = mock(ExtractUtility.class);
 
-    //@Mock
     private DataExtractStatusHelper statusHelper = mock(DataExtractStatusHelper.class);
 
-    //@Inject
     private DataExtractorLocationGroupAsync asyncExtractor = new DataExtractorLocationGroupAsync(locationGroupRepository, locationGroupMasterGroupingRepository, blobManager, extractUtility, statusHelper);
 
     @BeforeEach

@@ -1,26 +1,25 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.domain.response.*;
+import com.marksandspencer.dataextract.domain.response.CompletedResponse;
+import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
+import com.marksandspencer.dataextract.domain.response.ErrorResponse;
+import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
 import io.micronaut.http.HttpStatus;
-import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
-import jakarta.inject.Inject;
 import org.apache.commons.lang3.NotImplementedException;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
-import org.mockito.Mockito;
 
 import java.time.Instant;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.*;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-//@MicronautTest
 public class ResponseBuilderTest {
 
     private static final String EXTRACT_NAME = "anyExtractName";

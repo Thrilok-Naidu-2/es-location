@@ -3,34 +3,24 @@ package com.marksandspencer.dataextract.service;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
-import jakarta.inject.Inject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
-import org.mockito.Mockito;
 
 import java.time.Instant;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.*;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
-//@MicronautTest
 public class DataExtractStatusHelperTest {
 
     private static final Instant EXTRACT_TIME = Instant.now();
     private static final String EXTRACT_NAME = "extractName1";
 
-    //@Mock
     private DataExtractStatusRepository dataExtractStatusRepository = mock(DataExtractStatusRepository.class);
 
-    //@Mock
     private ExtractTimeUtils extractTimeUtils = mock(ExtractTimeUtils.class);
 
-    //@Mock
     private DataExtractStatus dataExtractStatus = mock(DataExtractStatus.class);
 
     private DataExtractStatusHelper dataExtractStatusHelper;

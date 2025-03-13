@@ -2,13 +2,9 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
-import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
-import jakarta.inject.Inject;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
-import org.mockito.Mock;
 import org.mockito.Mockito;
 
 import java.io.IOException;
@@ -18,22 +14,16 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
-//@MicronautTest
 public class DataExtractServiceTest {
 
-    //@Mock
     private DataExtractStatus dataExtractStatus = mock(DataExtractStatus.class);
 
-    //@Mock
     private DataExtractStatus newDataExtractStatus = mock(DataExtractStatus.class);
 
-    //@Mock
     private DataExtractStatusHelper statusHelper = mock(DataExtractStatusHelper.class);
 
-    //@Mock
     private DataExtractorAsync asyncExtractor = mock(DataExtractorAsync.class);
 
-    //@Inject
     private DataExtractServiceImpl dataExtractService = new DataExtractServiceImpl(statusHelper, asyncExtractor);
 
     @BeforeEach

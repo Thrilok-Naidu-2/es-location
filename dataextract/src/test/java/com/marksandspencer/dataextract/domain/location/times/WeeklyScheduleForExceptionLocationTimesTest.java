@@ -1,7 +1,5 @@
 package com.marksandspencer.dataextract.domain.location.times;
 
-import com.marksandspencer.dataextract.domain.location.times.ScheduleTimes;
-import com.marksandspencer.dataextract.domain.location.times.WeeklyScheduleForExceptionLocationTimes;
 import org.junit.jupiter.api.Test;
 
 import static java.time.LocalTime.now;

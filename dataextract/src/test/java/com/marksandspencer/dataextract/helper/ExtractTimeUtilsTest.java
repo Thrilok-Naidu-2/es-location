@@ -1,9 +1,5 @@
 package com.marksandspencer.dataextract.helper;
 
-import com.mongodb.client.MongoClient;
-import io.micronaut.test.annotation.MockBean;
-import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
-import jakarta.inject.Inject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -11,9 +7,7 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.mock;
 
-//@MicronautTest
 public class ExtractTimeUtilsTest {
 
     private static final int EXTRACT_INTERVAL = 5;
