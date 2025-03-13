@@ -65,13 +65,13 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: acceptanceTest
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dstorage.blob.account.accountKey=$STORAGE-BLOB-ACCOUNT-KEY
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dstorage.blob.account.accountKey=$STORAGE_BLOB_ACCOUNT_KEY
         env:
           ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
           GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           GRADLE_OPTS: -Dorg.gradle.native=false
-          STORAGE-BLOB-ACCOUNT-KEY: ${{env.STORAGE-BLOB-ACCOUNT-KEY}}
+          STORAGE_BLOB_ACCOUNT_KEY: ${{env.STORAGE-BLOB-ACCOUNT-KEY}}
 
       - name: get test reports if any of the PR unit/acceptance tests fails
         if: ${{ failure() }}
