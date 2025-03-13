@@ -1,0 +1,12 @@
+
+mongodb:
+  uri: ${ES-DEV-MONGO-URI}
+  package-names:
+    - com.marksandspencer.dataextract.domain
+
+storage:
+  blob:
+    account:
+      accountKey: ${STORAGE-BLOB-ACCOUNT-KEY}
+
+

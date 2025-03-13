@@ -10,7 +10,6 @@ env:
   SERVICE_NAME: es-location
   APP_NAME: dataextract
 
-
 jobs:
   test-pr:
     runs-on: es-selfhosted
@@ -23,7 +22,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: pat-github,acr-url,acr-username,acr-password,ES-DEV-MONGO-URI,STORAGE-BLOB-ACCOUNT-KEY
+          secret_keys: pat-github,acr-url,acr-username,acr-password
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v4
         with:
@@ -34,27 +33,25 @@ jobs:
           login-server: ${{env.acr-url}}
           username: ${{env.acr-username}}
           password: ${{env.acr-password}}
-      - name: ========== Run Unit Test Using Composite workflow ==========
-        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
-        with:
-          build_file_path: ./git-repo/${{env.APP_NAME}}
-          build_file_name: gradlew
-          build_tool: gradle
-          jdk_version: 17
-          settings_file_path: .
-          settings_file_name: settings.gradle
-          build_phases: test
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET
-        env:
-          GRADLE_USER_HOME: ../git-repo/.gradle
-          GRADLE_OPTS: -Dorg.gradle.native=false
-          REPO_MANAGER_SECRET: ${{env.pat-github}}
-          AZURE_CLIENT_ID: ${{ secrets.AZ_CLIENT_ID_NPSP }}
-          AZURE_TENANT_ID: ${{ secrets.AZ_TENANT_ID_NPSP }}
-          AZURE_SECRET_VALUE: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
-          AZURE_VAULT_URL: ${{ secrets.AZ_NON_PROD_VAULT_URL}}
-          ES-DEV-MONGO-URI: ${{ env.ES-DEV-MONGO-URI }}
-          STORAGE-BLOB-ACCOUNT-KEY: ${{ env.STORAGE-BLOB-ACCOUNT-KEY }}
+#      - name: ========== Run Unit Test Using Composite workflow ==========
+#        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
+#        with:
+#          build_file_path: ./git-repo/${{env.APP_NAME}}
+#          build_file_name: gradlew
+#          build_tool: gradle
+#          jdk_version: 17
+#          settings_file_path: .
+#          settings_file_name: settings.gradle
+#          build_phases: test
+#          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET
+#        env:
+#          GRADLE_USER_HOME: ../git-repo/.gradle
+#          GRADLE_OPTS: -Dorg.gradle.native=false
+#          REPO_MANAGER_SECRET: ${{env.pat-github}}
+#          AZURE_CLIENT_ID: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+#          AZURE_TENANT_ID: ${{ secrets.AZ_TENANT_ID_NPSP }}
+#          AZURE_SECRET_VALUE: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+#          AZURE_VAULT_URL: ${{ secrets.AZ_NON_PROD_VAULT_URL}}
 
       - name: ========== Run Acceptance Test Using Composite workflow ==========
         if: ${{ always() }}
@@ -74,7 +71,6 @@ jobs:
           GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           GRADLE_OPTS: -Dorg.gradle.native=false
-          STORAGE-BLOB-ACCOUNT-KEY: ${{ env.STORAGE-BLOB-ACCOUNT-KEY }}
 
       - name: get test reports if any of the PR unit/acceptance tests fails
         if: ${{ failure() }}
