@@ -22,7 +22,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: pat-github,acr-url,acr-username,acr-password
+          secret_keys: pat-github,acr-url,acr-username,acr-password,STORAGE-BLOB-ACCOUNT-KEY
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v4
         with:
@@ -65,12 +65,13 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: acceptanceTest
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dstorage.blob.account.accountKey=$STORAGE-BLOB-ACCOUNT-KEY
         env:
           ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
           GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           GRADLE_OPTS: -Dorg.gradle.native=false
+          STORAGE-BLOB-ACCOUNT-KEY: ${{env.STORAGE-BLOB-ACCOUNT-KEY}}
 
       - name: get test reports if any of the PR unit/acceptance tests fails
         if: ${{ failure() }}
