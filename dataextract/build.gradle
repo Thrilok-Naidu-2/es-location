@@ -65,6 +65,7 @@ application {
 }
 
 dependencies {
+    annotationProcessor("org.projectlombok:lombok:1.18.36")
     annotationProcessor("io.micronaut:micronaut-http-validation")
     annotationProcessor("io.micronaut.serde:micronaut-serde-processor")
     annotationProcessor("io.micronaut.data:micronaut-data-document-processor")
@@ -86,6 +87,7 @@ dependencies {
     implementation("io.micronaut:micronaut-management")
     implementation("com.github.java-json-tools:json-schema-validator:2.2.14")
 
+    compileOnly("org.projectlombok:lombok:1.18.36")
     compileOnly("io.micronaut:micronaut-http-client")
     compileOnly("com.fasterxml.jackson.core:jackson-databind")
 

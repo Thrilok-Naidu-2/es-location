@@ -3,18 +3,28 @@ package com.marksandspencer.dataextract.domain.location.times;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.micronaut.core.annotation.Introspected;
 import io.micronaut.serde.annotation.Serdeable;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 
 @Introspected
 @Serdeable.Serializable
 @Serdeable.Deserializable
+@Getter
+@Setter
+@ToString
+@EqualsAndHashCode(callSuper = true)
+@NoArgsConstructor
 public class WeeklyScheduleForExceptionLocationTimes extends WeeklySchedule {
 
-    public WeeklyScheduleForExceptionLocationTimes() {
-        super();
-    }
-
-    public WeeklyScheduleForExceptionLocationTimes(final ScheduleTimes sunday, final ScheduleTimes monday, final ScheduleTimes tuesday, final ScheduleTimes wednesday, final ScheduleTimes thursday, final ScheduleTimes friday, final ScheduleTimes saturday) {
-        super(nullIfNoTimeSet(sunday), nullIfNoTimeSet(monday), nullIfNoTimeSet(tuesday), nullIfNoTimeSet(wednesday), nullIfNoTimeSet(thursday), nullIfNoTimeSet(friday), nullIfNoTimeSet(saturday));
+    public WeeklyScheduleForExceptionLocationTimes(final ScheduleTimes sunday, final ScheduleTimes monday, final ScheduleTimes tuesday,
+                                                   final ScheduleTimes wednesday, final ScheduleTimes thursday, final ScheduleTimes friday,
+                                                   final ScheduleTimes saturday) {
+        super(nullIfNoTimeSet(sunday), nullIfNoTimeSet(monday), nullIfNoTimeSet(tuesday),
+                nullIfNoTimeSet(wednesday), nullIfNoTimeSet(thursday), nullIfNoTimeSet(friday),
+                nullIfNoTimeSet(saturday));
     }
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -101,5 +111,4 @@ public class WeeklyScheduleForExceptionLocationTimes extends WeeklySchedule {
     private static boolean isAnyTimeSet(ScheduleTimes scheduleTimes) {
         return scheduleTimes != null && (scheduleTimes.getStart() != null || scheduleTimes.getEnd() != null);
     }
-
 }

@@ -1,5 +1,8 @@
 package com.marksandspencer.dataextract.domain.group.enums;
 
+import lombok.Getter;
+
+@Getter
 public enum ParentGroupID {
     ZFIDIV("FinanceDivision"),
     ZGMDIV("Division"),
@@ -17,10 +20,6 @@ public enum ParentGroupID {
 
     ParentGroupID(String parentGroupName) {
         this.parentGroupName = parentGroupName;
-    }
-
-    public String getParentGroupName() {
-        return parentGroupName;
     }
 
 }

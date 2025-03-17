@@ -6,12 +6,14 @@ import com.marksandspencer.dataextract.domain.group.enums.ParentGroupID;
 import io.micronaut.core.annotation.Introspected;
 import io.micronaut.data.annotation.Id;
 import io.micronaut.serde.annotation.Serdeable;
-import org.apache.commons.lang3.builder.EqualsBuilder;
-import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.apache.commons.lang3.builder.ToStringBuilder;
+import lombok.AccessLevel;
+import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.List;
 
+@Data
 @JsonPropertyOrder({"locations", "groupRelationships"})
 @Introspected
 @Serdeable.Serializable
@@ -22,166 +24,34 @@ public class LocationGroupInfo {
 
     private List<LocationGroupMaster> groupRelationships;
 
-    public List<LocationGroup> getLocations() {
-        return locations;
-    }
-
-    public void setLocations(List<LocationGroup> locations) {
-        this.locations = locations;
-    }
-
-    public List<LocationGroupMaster> getGroupRelationships() {
-        return groupRelationships;
-    }
-
-    public void setGroupRelationships(List<LocationGroupMaster> groupRelationships) {
-        this.groupRelationships = groupRelationships;
-    }
-
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this)
-                .append("locations", locations)
-                .append("groupRelationships", groupRelationships)
-                .toString();
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        LocationGroupInfo that = (LocationGroupInfo) o;
-        return new EqualsBuilder()
-                .append(locations, that.locations)
-                .append(groupRelationships, that.groupRelationships)
-                .isEquals();
-    }
-
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(locations)
-                .append(groupRelationships)
-                .toHashCode();
-    }
-
+    @Data
     public static class LocationGroup {
 
         private String id;
 
         private List<GroupId> groups;
 
-        public String getId() {
-            return id;
-        }
-
-        public void setId(String id) {
-            this.id = id;
-        }
-
-        public List<GroupId> getGroups() {
-            return groups;
-        }
-
-        public void setGroups(List<GroupId> groups) {
-            this.groups = groups;
-        }
-
-        @Override
-        public String toString() {
-            return new ToStringBuilder(this)
-                    .append("id", id)
-                    .append("groups", groups)
-                    .toString();
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) {
-                return true;
-            }
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
-            LocationGroup that = (LocationGroup) o;
-            return new EqualsBuilder()
-                    .append(id, that.id)
-                    .append(groups, that.groups)
-                    .isEquals();
-        }
-
-        @Override
-        public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(id)
-                    .append(groups)
-                    .toHashCode();
-        }
     }
 
+    @Data
     public static class GroupId {
 
         private String groupId;
 
         private ParentGroupID parentGroupId;
 
-        public String getGroupId() {
-            return groupId;
-        }
-
-        public void setGroupId(String groupId) {
-            this.groupId = groupId;
-        }
-
-        public ParentGroupID getParentGroupId() {
-            return parentGroupId;
-        }
-
-        public void setParentGroupId(ParentGroupID parentGroupId) {
-            this.parentGroupId = parentGroupId;
-        }
-
-        @Override
-        public String toString() {
-            return new ToStringBuilder(this)
-                    .append("groupId", groupId)
-                    .append("parentGroupId", parentGroupId)
-                    .toString();
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) {
-                return true;
-            }
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
-            GroupId that = (GroupId) o;
-            return new EqualsBuilder()
-                    .append(groupId, that.groupId)
-                    .append(parentGroupId, that.parentGroupId)
-                    .isEquals();
-        }
-
-        @Override
-        public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(groupId)
-                    .append(parentGroupId)
-                    .toHashCode();
-        }
     }
 
+    @Data
     public static class LocationGroupMaster {
 
         @Id
+        @Getter(AccessLevel.NONE)
+        @Setter(AccessLevel.NONE)
         private ParentGroupID parentGroup;
 
+        @Getter(AccessLevel.NONE)
+        @Setter(AccessLevel.NONE)
         private String name;
 
         private List<Group> groups;
@@ -201,50 +71,9 @@ public class LocationGroupInfo {
         public void setName(String name) {
             this.name = name;
         }
-
-        public List<Group> getGroups() {
-            return groups;
-        }
-
-        public void setGroups(List<Group> groups) {
-            this.groups = groups;
-        }
-
-        @Override
-        public String toString() {
-            return new ToStringBuilder(this)
-                    .append("parentGroup", parentGroup)
-                    .append("name", name)
-                    .append("groups", groups)
-                    .toString();
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) {
-                return true;
-            }
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
-            LocationGroupMaster that = (LocationGroupMaster) o;
-            return new EqualsBuilder()
-                    .append(parentGroup, that.parentGroup)
-                    .append(this.getName(), that.getName())
-                    .append(groups, that.groups)
-                    .isEquals();
-        }
-
-        @Override
-        public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(parentGroup)
-                    .append(getName())
-                    .append(groups)
-                    .toHashCode();
-        }
     }
 
+    @Data
     @JsonPropertyOrder({"id", "name"})
     public static class Group {
 
@@ -253,51 +82,5 @@ public class LocationGroupInfo {
 
         private String name;
 
-        public String getGroupId() {
-            return groupId;
-        }
-
-        public void setGroupId(String groupId) {
-            this.groupId = groupId;
-        }
-
-        public String getName() {
-            return name;
-        }
-
-        public void setName(String name) {
-            this.name = name;
-        }
-
-        @Override
-        public String toString() {
-            return new ToStringBuilder(this)
-                    .append("id", groupId)
-                    .append("name", name)
-                    .toString();
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) {
-                return true;
-            }
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
-            Group that = (Group) o;
-            return new EqualsBuilder()
-                    .append(groupId, that.groupId)
-                    .append(name, that.name)
-                    .isEquals();
-        }
-
-        @Override
-        public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(groupId)
-                    .append(name)
-                    .toHashCode();
-        }
     }
 }

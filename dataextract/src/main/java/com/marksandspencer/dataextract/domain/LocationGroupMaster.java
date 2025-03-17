@@ -7,11 +7,10 @@ import io.micronaut.core.annotation.Introspected;
 import io.micronaut.data.annotation.Id;
 import io.micronaut.data.annotation.MappedEntity;
 import io.micronaut.serde.annotation.Serdeable;
-import org.apache.commons.lang3.builder.EqualsBuilder;
-import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.apache.commons.lang3.builder.ToStringBuilder;
+import lombok.Data;
 import org.bson.codecs.pojo.annotations.BsonProperty;
 
+@Data
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @MappedEntity(value = "LocationGroup")
 @Introspected
@@ -33,75 +32,4 @@ public class LocationGroupMaster {
     @JsonProperty
     private String groupName;
 
-    public String getLocationGroupId() {
-        return locationGroupId;
-    }
-
-    public void setLocationGroupId(String locationGroupId) {
-        this.locationGroupId = locationGroupId;
-    }
-
-    public String getMessageId() {
-        return messageId;
-    }
-
-    public void setMessageId(String messageId) {
-        this.messageId = messageId;
-    }
-
-    public ParentGroupID getParentGroupId() {
-        return parentGroupId;
-    }
-
-    public void setParentGroupId(ParentGroupID parentGroupId) {
-        this.parentGroupId = parentGroupId;
-    }
-
-    public String getGroupName() {
-        return groupName;
-    }
-
-    public void setGroupName(String groupName) {
-        this.groupName = groupName;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        LocationGroupMaster that = (LocationGroupMaster) o;
-
-        return new EqualsBuilder()
-                .append(locationGroupId, that.locationGroupId)
-                .append(messageId, that.messageId)
-                .append(parentGroupId, that.parentGroupId)
-                .append(groupName, that.groupName)
-                .isEquals();
-    }
-
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(locationGroupId)
-                .append(messageId)
-                .append(parentGroupId)
-                .append(groupName)
-                .toHashCode();
-    }
-
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this)
-                .append("locationGroupId", locationGroupId)
-                .append("messageId", messageId)
-                .append("parentGroupId", parentGroupId)
-                .append("groupName", groupName)
-                .toString();
-    }
 }
