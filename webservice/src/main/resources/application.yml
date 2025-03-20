@@ -1,0 +1,132 @@
+location:
+  endpoint: http://localhost
+  uuid:
+    key: x-transaction-id
+micronaut:
+  server:
+    port:
+      9099
+  data:
+    mongodb:
+      database: dev-es-0001
+      collectionName: location-v2
+      locationTimesCollection: LocationTimes_v1
+      locationGroupCollection: LocationsGroups
+      locationTimesUICollection: LocationTimesUI_v1
+      maxConnectionIdleTimeInMs: 1740000
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    throw-exception-if-no-handler-found: true
+  openapi:
+    json:
+      format: true
+    generator:
+      extensions:
+        enabled: true
+  router:
+    static-resources:
+      swagger:
+        paths: classpath:META-INF/swagger
+        mapping: /swagger/**
+      swagger-ui:
+        paths: classpath:META-INF/swagger/views/swagger-ui
+        mapping: /swagger-ui/**
+
+mongodb:
+  uri: ${ES-DEV-MONGO-URI}
+  package-names:
+    - com.marksandspencer.es.webservice.domain
+
+
+logging:
+  level:
+    root: ERROR
+    com.marksandspencer: INFO
+    location-service-webservice-aop: INFO
+#To disable set to OFF
+
+paging:
+  size:
+    max: 1999
+
+management:
+  endpoint:
+    prometheus:
+      enabled: true
+    health:
+      enabled: true
+  endpoints:
+    enabled-by-default: false
+    jmx:
+      exposure:
+        exclude: '*'
+    web:
+      base-path: /actuator/locations
+      path-mapping:
+        prometheus: metrics
+      exposure:
+        include: "*"
+springdoc:
+  api-docs:
+    path: /api/locations/v1/api-docs
+  stage:
+    url: https://location-service-stage-eun.ies.apps.mnscorpdev.net:443
+    description: Inferred Url
+
+---
+spring:
+  config:
+    activate:
+      on-profile:  dev
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      replicaset: dev-es-azure-eun-0001-shard-0
+      username: esdevuser
+      isreplicaset: true
+      database: dev-es-0001
+      authentication-database: admin
+      collectionName: location-v2
+      locationTimesCollection: LocationTimes_v2
+      locationGroupCollection: GlnLocationGroups
+      port: 27017
+
+  
+---
+spring:
+  config:
+    activate:
+      on-profile:  integrationTest
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      replicaSet: dev-es-azure-eun-0001-shard-0
+      username: esdevuser
+      isreplicaset: true
+      database: dev-es-0001
+      authentication-database: admin
+      collectionName: location-v2
+      locationTimesCollection: LocationTimes_v2
+      locationGroupCollection: GlnLocationGroups
+      port: 27017
+
+---
+spring:
+  config:
+    activate:
+      on-profile:  test
+  data:
+    mongodb:
+      host: localhost
+      port: 27027
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 4.0.2

@@ -1,0 +1,175 @@
+plugins {
+    id("com.github.johnrengelman.shadow") version "8.1.1"
+    id("io.micronaut.application") version "4.4.4"
+    id("io.micronaut.aot") version "4.4.4"
+//    id("checkstyle")
+    id("com.google.cloud.tools.jib") version "3.4.4"
+    id("com.marksandspencer.acceptance-test") version "7.3.3"
+}
+
+version = "0.1"
+group = "com.marksandspencer"
+
+application {
+    mainClass = "com.marksandspencer.webservice.Application"
+}
+
+repositories {
+    mavenCentral()
+    maven{
+        credentials {
+            username repoManagerUsername
+            password repoManagerPassword
+        }
+        url  "${repoManagerUrl}/DigitalInnovation/service-whisks/"
+    }
+}
+
+run {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+}
+
+//checkstyle {
+//    configFile = file("${rootDir}/config/checkstyle/checkstyle.xml")
+//    // Change this boolean to see or not see violations in the console
+//    showViolations true
+//    // This fails the checkstyle if there are any warnings
+//    maxWarnings = 0
+//    // Change this to true to ignore warnings and continue the build, default:false
+//    ignoreFailures false
+//    // version of checkstyle to use. Gradle uses older version
+//    toolVersion "10.12.4"
+//    // Use own project checkstyle config, is found at the default checkstyle path config/checkstyle/checkstyle.xml
+//}
+
+
+//checkstyleMain.enabled = true
+//checkstyleTest.enabled = true
+//check.dependsOn checkstyleMain, checkstyleTest
+//test.dependsOn checkstyleMain, checkstyleTest
+
+sourceSets {
+    main {
+        resources {
+            srcDirs "src/main/resources", "$rootDir/resources"
+        }
+    }
+}
+
+tasks.processResources {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    from("$rootDir.parentFile/resources") {
+        include '**/*'
+    }
+}
+
+dependencies {
+    implementation project(path: ':dataextract')
+    annotationProcessor("org.projectlombok:lombok:1.18.36")
+    annotationProcessor("io.micronaut:micronaut-http-validation")
+    annotationProcessor("io.micronaut.serde:micronaut-serde-processor")
+    annotationProcessor("io.micronaut.data:micronaut-data-document-processor")
+    annotationProcessor("io.micronaut.openapi:micronaut-openapi")
+
+    implementation("io.micronaut.azure:micronaut-azure-secret-manager")
+    implementation("io.micronaut:micronaut-jackson-databind")
+    implementation("io.micronaut:micronaut-runtime")
+    implementation("org.apache.commons:commons-lang3:3.17.0")
+    implementation ("io.micronaut.data:micronaut-data-mongodb")
+    implementation ("io.micronaut.mongodb:micronaut-mongo-sync:5.5.0")
+    implementation("jakarta.xml.bind:jakarta.xml.bind-api:4.0.2")
+    implementation("io.swagger:swagger-annotations:1.6.14")
+    implementation("org.apache.commons:commons-collections4:4.5.0-M2")
+    implementation("jakarta.servlet:jakarta.servlet-api:6.1.0")
+    implementation("io.projectreactor:reactor-core:3.7.1")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.2")
+    implementation("com.networknt:json-schema-validator:1.5.1")
+    implementation("com.thoughtworks.xstream:xstream:1.4.21")
+    implementation("io.micronaut:micronaut-management")
+    implementation("com.github.java-json-tools:json-schema-validator:2.2.14")
+
+    compileOnly("org.projectlombok:lombok:1.18.36")
+    compileOnly("io.micronaut:micronaut-http-client")
+    compileOnly("com.fasterxml.jackson.core:jackson-databind")
+    compileOnly("io.micronaut.openapi:micronaut-openapi-annotations")
+
+    runtimeOnly("org.yaml:snakeyaml")
+    runtimeOnly("net.logstash.logback:logstash-logback-encoder:8.0")
+    runtimeOnly("org.mongodb:mongodb-driver-sync")
+
+    testAnnotationProcessor("io.micronaut:micronaut-inject-java")
+
+    testImplementation("org.junit.jupiter:junit-jupiter-api")
+    testImplementation("io.micronaut.test:micronaut-test-junit5")
+    testImplementation("io.micronaut:micronaut-http-client")
+    testImplementation("io.micronaut.test:micronaut-test-rest-assured")
+    testImplementation("org.mockito:mockito-core:5.14.2")
+    testImplementation("io.rest-assured:json-schema-validator")
+    testImplementation("io.rest-assured:rest-assured:5.5.0")
+
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
+    //acceptanceTestImplementation("org.testcontainers:junit-jupiter:1.20.4")
+
+
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion("17")
+    targetCompatibility = JavaVersion.toVersion("17")
+}
+
+jar {
+    enabled = true
+    archiveBaseName = "es-location-service-webservice"
+    archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    manifest {
+        attributes "Implementation-Title": "ES-Location-Service-Webservice",
+                "Implementation-Version": archiveVersion
+    }
+}
+
+test {
+    dependsOn processResources
+    systemProperties = System.properties
+    useJUnitPlatform()
+}
+
+//acceptanceTest {
+//    dependsOn tasks.processResources
+//    systemProperties = System.properties
+//    useJUnitPlatform()
+//    checkstyleAcceptanceTest.enabled = true
+//    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+//    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+//}
+
+graalvmNative.toolchainDetection = false
+
+micronaut {
+    runtime("netty")
+    testRuntime("junit5")
+    processing {
+        incremental(true)
+        annotations("com.marksandspencer.*")
+//        sourceSets (sourceSets.getByName("acceptanceTest"))
+    }
+    aot {
+        // Please review carefully the optimizations enabled below
+        // Check https://micronaut-projects.github.io/micronaut-aot/latest/guide/ for more details
+        optimizeServiceLoading = false
+        convertYamlToJava = false
+        precomputeOperations = true
+        cacheEnvironment = true
+        optimizeClassLoading = true
+        deduceEnvironment = true
+        optimizeNetty = true
+        replaceLogbackXml = true
+    }
+}
+
+
+
+
+
+

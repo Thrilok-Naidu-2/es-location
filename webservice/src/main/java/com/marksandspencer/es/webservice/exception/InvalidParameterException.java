@@ -1,0 +1,9 @@
+package com.marksandspencer.es.webservice.exception;
+
+public class InvalidParameterException extends RuntimeException {
+
+    public InvalidParameterException(String msg) {
+        super(msg);
+    }
+
+}

@@ -23,4 +23,5 @@ pluginManagement {
 
 rootProject.name="es-location-service"
 include 'dataextract'
+include 'webservice'
 
