@@ -4,6 +4,7 @@ import com.marksandspencer.es.webservice.domain.Location;
 import com.marksandspencer.es.webservice.domain.LocationListing;
 import com.marksandspencer.es.webservice.exception.NoLocationFoundException;
 import com.marksandspencer.es.webservice.repository.LocationRepository;
+import com.marksandspencer.es.webservice.repository.LocationSearchRepository;
 import com.marksandspencer.es.webservice.service.LocationService;
 import io.micronaut.data.model.Page;
 import io.micronaut.data.model.Pageable;
@@ -21,8 +22,11 @@ public class LocationServiceImpl implements LocationService {
 
     private final LocationRepository locationRepository;
 
-    public LocationServiceImpl(final LocationRepository locationRepository) {
+    private final LocationSearchRepository locationSearchRepository;
+
+    public LocationServiceImpl(final LocationRepository locationRepository, final LocationSearchRepository locationSearchRepository) {
         this.locationRepository = locationRepository;
+        this.locationSearchRepository = locationSearchRepository;
     }
 
     @Override
@@ -81,12 +85,11 @@ public class LocationServiceImpl implements LocationService {
 
     @Override
     public Page<LocationListing> searchLocations(final String idRegex, final String nameRegex, final String salesOrgRegex, final Pageable pageable) {
-//        Page<Location> pageLocation = null;
-//
-//        pageLocation = locationRepository.findByParamsMatchRegex(idRegex, nameRegex, salesOrgRegex, pageable);
-//
-//        return pageLocation.map(this::getListing);
-        return null;
+        Page<Location> pageLocation = null;
+
+        pageLocation = locationSearchRepository.findByParamsMatchRegex(idRegex, nameRegex, salesOrgRegex, pageable);
+
+        return pageLocation.map(this::getListing);
     }
 
     private LocationListing getListing(final Location location) {

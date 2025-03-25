@@ -10,8 +10,8 @@ micronaut:
     mongodb:
       database: dev-es-0001
       collectionName: location-v2
-      locationTimesCollection: LocationTimes_v1
-      locationGroupCollection: LocationsGroups
+      locationTimesCollection: LocationTimes_v2
+      locationGroupCollection: GlnLocationGroups
       locationTimesUICollection: LocationTimesUI_v1
       maxConnectionIdleTimeInMs: 1740000
   autoconfigure:

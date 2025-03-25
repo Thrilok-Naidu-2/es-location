@@ -22,7 +22,7 @@ public class LocationGroupController {
      * Get {LocationGroup} based on LocationId.
      *
      * @param locationId LocationId of location.
-     * @return {LocationGroup}
+     * @return {@link LocationGroup}
      */
     @Operation(summary = "This will return locationgroups by locationId.")
     @Get(value = "/v1/locationgroup/{locationId}", produces = MediaType.APPLICATION_JSON)

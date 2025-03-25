@@ -19,8 +19,7 @@ public class LocationTimesUIServiceImpl implements LocationTimesUIService {
 
     @Override
     public LocationTimesUI getLocationTimesBysapSiteCode(final String sapSiteCode) {
-        final LocationTimesUI locationTimes = null;
-//        final LocationTimesUI locationTimes = locationTimesUIRepository.getLocationTimesBysapSiteCode(sapSiteCode);
+        final LocationTimesUI locationTimes = locationTimesUIRepository.findBySapSiteCode(sapSiteCode);
         if (locationTimes == null) {
             throw new NoSapSiteCodeFoundException("sapsitecode with id " + sapSiteCode + " could not be found.");
         } else {

@@ -3,8 +3,10 @@ package com.marksandspencer.es.webservice.domain.location.times;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import io.micronaut.core.annotation.Introspected;
 import io.micronaut.data.annotation.Id;
 import io.micronaut.data.annotation.MappedEntity;
+import io.micronaut.serde.annotation.Serdeable;
 import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -14,7 +16,10 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
         "locationId",
         "tradingHours"
         })
-@MappedEntity(value = "LocationTimes_v1")
+@Introspected
+@Serdeable.Serializable
+@Serdeable.Deserializable
+@MappedEntity(value = "LocationTimes_v2")
 public class LocationTimes {
 
     @JsonProperty

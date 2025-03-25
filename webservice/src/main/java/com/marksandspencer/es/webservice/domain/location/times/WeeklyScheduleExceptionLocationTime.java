@@ -3,6 +3,8 @@ package com.marksandspencer.es.webservice.domain.location.times;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import io.micronaut.core.annotation.Introspected;
+import io.micronaut.serde.annotation.Serdeable;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -13,6 +15,9 @@ import java.time.LocalDate;
         "validTo",
         "exception"
         })
+@Introspected
+@Serdeable.Serializable
+@Serdeable.Deserializable
 public class WeeklyScheduleExceptionLocationTime {
 
     @JsonProperty

@@ -3,6 +3,8 @@ package com.marksandspencer.es.webservice.domain.location.times;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import io.micronaut.core.annotation.Introspected;
+import io.micronaut.serde.annotation.Serdeable;
 import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -15,6 +17,9 @@ import java.util.List;
         "base",
         "exceptions"
         })
+@Introspected
+@Serdeable.Serializable
+@Serdeable.Deserializable
 public class OperationalTimesSchedule {
 
     @JsonProperty

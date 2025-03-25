@@ -9,7 +9,8 @@ import io.micronaut.data.repository.PageableRepository;
 import java.util.List;
 
 @MongoRepository
-public interface LocationRepository extends PageableRepository<Location, String>, LocationSearchRepository {
+public interface LocationRepository extends PageableRepository<Location, String> /*, LocationSearchRepository*/ {
+
     Location findByLocationId(String locationId);
 
     Location findBySapSiteCode(String sapSiteCode);

@@ -61,10 +61,13 @@ public class LocationFactory {
      *
      * @return Page {@link LocationListing}
      */
-//    public static Page<LocationListing> getLocationListPage() {
-//        Pageable pageable = PageRequest.of(0, 10);
-//        return new PageImpl<>(getLocationList(), pageable, 1);
-//    }
+    public static Page<LocationListing> getLocationListPage() {
+        Pageable pageable = Pageable.from(0, 10);
+        List<LocationListing> locations = getLocationList();
+        long totalCount = locations.size();
+
+        return Page.of(locations, pageable, totalCount);
+    }
 
     /**
      * The fields of Location with mock data added.

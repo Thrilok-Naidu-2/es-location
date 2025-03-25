@@ -2,12 +2,16 @@ package com.marksandspencer.es.webservice.domain.location.times.ui;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import io.micronaut.core.annotation.Introspected;
 import io.micronaut.data.annotation.Id;
 import io.micronaut.data.annotation.MappedEntity;
+import io.micronaut.serde.annotation.Serdeable;
 import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.bson.BsonType;
+import org.bson.codecs.pojo.annotations.BsonRepresentation;
 
 import java.util.List;
 
@@ -19,11 +23,15 @@ import java.util.List;
         "services",
         "hourTypes"
         })
+@Introspected
+@Serdeable.Serializable
+@Serdeable.Deserializable
 @MappedEntity(value = "LocationTimesUI_v1")
 public class LocationTimesUI {
 
     @JsonProperty
     @Id
+//    @BsonRepresentation(BsonType.STRING)
     @Schema(description = "A physical location that has the ability to hold stock. 13 digits to cover to Global Location Numbers. Mapping concatenation of I005/Site/IntlLocNo1, IntlLocNo2, IntLocNoInd")
     private String locationId;
 

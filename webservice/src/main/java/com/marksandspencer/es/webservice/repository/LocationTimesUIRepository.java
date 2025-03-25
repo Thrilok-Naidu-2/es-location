@@ -8,5 +8,5 @@ import io.micronaut.data.repository.CrudRepository;
 @MongoRepository
 public interface LocationTimesUIRepository extends CrudRepository<LocationTimesUI, String> {
 
-    //LocationTimesUI getLocationTimesBysapSiteCode(String sapSiteCode);
+    LocationTimesUI findBySapSiteCode(String sapSiteCode);
 }

@@ -4,7 +4,9 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import io.micronaut.core.annotation.Introspected;
 import io.micronaut.data.annotation.MappedEntity;
+import io.micronaut.serde.annotation.Serdeable;
 import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -20,7 +22,10 @@ import java.time.Instant;
         "blockFromDate",
         "blockToDate"
         })
-@MappedEntity(value = "LocationStatus")
+//@MappedEntity(value = "LocationStatus")
+@Introspected
+@Serdeable.Serializable
+@Serdeable.Deserializable
 public class LocationStatus {
 
     @JsonProperty

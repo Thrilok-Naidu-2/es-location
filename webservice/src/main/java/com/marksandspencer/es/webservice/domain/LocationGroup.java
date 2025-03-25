@@ -6,22 +6,30 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.marksandspencer.es.webservice.domain.group.enums.ParentGroupID;
 import com.marksandspencer.es.webservice.domain.group.enums.ParentGroupName;
+import io.micronaut.core.annotation.Introspected;
 import io.micronaut.data.annotation.Id;
 import io.micronaut.data.annotation.MappedEntity;
+import io.micronaut.serde.annotation.Serdeable;
 import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.bson.BsonType;
+import org.bson.codecs.pojo.annotations.BsonRepresentation;
 
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({"locationGroupId", "parentGroups"})
-@MappedEntity(value = "LocationsGroups")
+@Introspected
+@Serdeable.Serializable
+@Serdeable.Deserializable
+@MappedEntity(value = "GlnLocationGroups")
 public class LocationGroup {
 
     @Id
     @JsonProperty("ID")
+    @BsonRepresentation(BsonType.STRING)
     @Schema(description = "GLN of the associated locations. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK")
     private String locationGroupId;
 
@@ -79,6 +87,9 @@ public class LocationGroup {
                 .toString();
     }
 
+    @Introspected
+    @Serdeable.Serializable
+    @Serdeable.Deserializable
     public static class ParentGroup {
 
         @JsonProperty
@@ -156,6 +167,9 @@ public class LocationGroup {
         }
     }
 
+    @Introspected
+    @Serdeable.Serializable
+    @Serdeable.Deserializable
     public static class Group {
 
         @JsonProperty

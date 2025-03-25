@@ -51,10 +51,10 @@ public class LocationController {
 
     //subject to correction
     /**
-     * Get { LocationListingListWrapper} with optional sorting.
+     * Get {@link LocationListingListWrapper} with optional sorting.
      *
      * @param pageable what to sort by and order in which to sort .i.e asc or dsc.
-     * @return {LocationListingListWrapper}
+     * @return {@link LocationListingListWrapper}
      */
     @Operation(summary = "This will return entire Location details available in ES location collection")
     @Parameters({
@@ -66,12 +66,12 @@ public class LocationController {
                     description = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
-    @Get(value = "/v1/listing", produces = "application/json")
+    @Get(value = "/v1/listing", produces = "application/json")  // done
     public HttpResponse<LocationListingListWrapper> getAllLocations(final Pageable pageable) {
         if (pageable.getSize() > maximumPageSizeForLocation) {
             throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForLocation);
         }
-        return HttpResponse.ok();
+        return HttpResponse.ok(new LocationListingListWrapper(locationService.getLocationListing(pageable)));
     }
 
     /**
@@ -98,7 +98,7 @@ public class LocationController {
         if (pageable.getSize() > maximumPageSizeForLocation) {
             throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForLocation);
         }
-        return HttpResponse.ok();
+        return HttpResponse.ok(new LocationListingListWrapper(locationService.searchLocations(idRegex, nameRegex, salesOrgRegex, pageable)));
     }
 
     //subject to correction
@@ -109,7 +109,7 @@ public class LocationController {
      * @return {Location}
      */
     @Operation(summary = "This will return Location details by locationId")
-    @Get(value = "/v1/id/{locationId}", produces = MediaType.APPLICATION_JSON)
+    @Get(value = "/v1/id/{locationId}", produces = "application/json")    // done
     public HttpResponse<Location> getLocationByLocationId(@PathVariable final String locationId) {
         return HttpResponse.ok(locationService.getLocationById(locationId));
     }
@@ -121,7 +121,7 @@ public class LocationController {
      * @return {MessageResponse} containing locations detail for the given location.
      */
     @Operation(summary = "This will return Location details by locationId")
-    @Post(uris = {"/v1/details", "v1/ids"}, consumes = MediaType.APPLICATION_JSON, produces = MediaType.APPLICATION_JSON)
+    @Post(uris = {"/v1/details", "v1/ids"}, consumes = "application/json", produces = "application/json")  //done
     public HttpResponse getLocations(@Valid @Body final LocationIds locationIds) {
         final MessageResponse msg = new MessageResponse();
 
@@ -149,13 +149,13 @@ public class LocationController {
      */
 
     @Operation(summary = "This will return Location details by sapSiteCode")
-    @Get(value = "/v1/details", produces = MediaType.APPLICATION_JSON)
+    @Get(value = "/v1/details", produces = "application/json")  // done
     public HttpResponse getSapCodeLocation(@QueryValue(value = "sapSiteCode") final String sapSiteCode) {
         if (sapSiteCode.length() == 4) {
             return HttpResponse.ok(locationService.getLocationBySapSiteCode(sapSiteCode));
         } else {
             final MessageResponse msg = new MessageResponse();
-            msg.setMessage("sapSiteCode must be only 4 digits");
+            msg.setMessage("sapSiteCode must be of 4 digits");
             return HttpResponse.badRequest(msg);
         }
     }
@@ -167,7 +167,7 @@ public class LocationController {
      * @return {@link MessageResponse} containing locations detail for the given location.
      */
     @Operation(summary = "This will return Location details by sapSiteCode or sapSiteCodes")
-    @Post(uris = {"/v1/details/sapSiteCode", "/v1/details/sapSiteCodes"}, consumes = MediaType.APPLICATION_JSON, produces = MediaType.APPLICATION_JSON)
+    @Post(uris = {"/v1/details/sapSiteCode", "/v1/details/sapSiteCodes"}, consumes = "application/json", produces = "application/json")  // done
     public HttpResponse getSapCodeLocations(@Valid @Body final SapSiteCodes sapSiteCodes) {
         final MessageResponse msg = new MessageResponse();
 
