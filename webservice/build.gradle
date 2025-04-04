@@ -65,13 +65,14 @@ tasks.processResources {
 }
 
 dependencies {
-    implementation project(path: ':dataextract')
     annotationProcessor("org.projectlombok:lombok:1.18.36")
     annotationProcessor("io.micronaut:micronaut-http-validation")
     annotationProcessor("io.micronaut.serde:micronaut-serde-processor")
     annotationProcessor("io.micronaut.data:micronaut-data-document-processor")
     annotationProcessor("io.micronaut.openapi:micronaut-openapi")
 
+    implementation("io.micronaut.serde:micronaut-serde-bson")
+    implementation("ch.qos.logback:logback-classic:1.5.18")
     implementation("io.micronaut.azure:micronaut-azure-secret-manager")
     implementation("io.micronaut:micronaut-jackson-databind")
     implementation("io.micronaut:micronaut-runtime")
@@ -88,6 +89,7 @@ dependencies {
     implementation("com.thoughtworks.xstream:xstream:1.4.21")
     implementation("io.micronaut:micronaut-management")
     implementation("com.github.java-json-tools:json-schema-validator:2.2.14")
+    implementation("org.json:json:20250107")
 
     compileOnly("org.projectlombok:lombok:1.18.36")
     compileOnly("io.micronaut:micronaut-http-client")
@@ -110,6 +112,8 @@ dependencies {
 
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
     acceptanceTestImplementation("org.testcontainers:junit-jupiter:1.20.4")
+    acceptanceTestImplementation("org.skyscreamer:jsonassert:2.0-rc1")
+    acceptanceTestImplementation("org.json:json:20250107")
 
 
 }
@@ -135,14 +139,14 @@ test {
     useJUnitPlatform()
 }
 
-//acceptanceTest {
-//    dependsOn tasks.processResources
-//    systemProperties = System.properties
-//    useJUnitPlatform()
+acceptanceTest {
+    dependsOn tasks.processResources
+    systemProperties = System.properties
+    useJUnitPlatform()
 //    checkstyleAcceptanceTest.enabled = true
 //    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 //    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
-//}
+}
 
 graalvmNative.toolchainDetection = false
 
@@ -152,7 +156,7 @@ micronaut {
     processing {
         incremental(true)
         annotations("com.marksandspencer.*")
-//        sourceSets (sourceSets.getByName("acceptanceTest"))
+        sourceSets (sourceSets.getByName("acceptanceTest"))
     }
     aot {
         // Please review carefully the optimizations enabled below

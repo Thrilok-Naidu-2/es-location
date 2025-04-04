@@ -3,6 +3,8 @@ package com.marksandspencer.es.webservice.domain.response;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonRootName;
 
+import java.util.UUID;
+
 /**
  * Used to make consistent response for json or xml.
  */
@@ -35,7 +37,8 @@ public class MessageResponse {
     }
 
     public void setMessage(final String message) {
-        this.message = message;
+        String errorReference = UUID.randomUUID().toString();
+        this.message = message + " : Error Reference: " + errorReference;
     }
 
     @Override

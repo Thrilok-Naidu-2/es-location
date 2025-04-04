@@ -3,14 +3,17 @@ package com.marksandspencer.location;
 import com.marksandspencer.es.webservice.factory.LocationFactory;
 import com.marksandspencer.es.webservice.service.LocationService;
 import com.marksandspencer.es.webservice.service.LocationTimesUIService;
+import com.marksandspencer.location.config.AcceptanceTestSetup;
 import io.micronaut.context.annotation.Property;
 import io.micronaut.context.annotation.Value;
 import io.micronaut.core.util.StringUtils;
+import io.micronaut.test.annotation.MockBean;
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
+import io.restassured.response.Response;
 import org.apache.http.HttpStatus;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -30,10 +33,10 @@ import static org.mockito.Mockito.*;
  * Acceptance test spins up an application server, with mocked out downstream calls, and tests via
  * REST calls. This wil be for checking the data itself is as expected.
  */
-
 @MicronautTest(transactional = false)
 @Property(name = "micronaut.config-client.enabled", value = StringUtils.FALSE)
-public class AcceptanceTest {
+@TestInstance(TestInstance.Lifecycle.PER_METHOD)
+public class AcceptanceTest extends AcceptanceTestSetup {
 
     @Value("${micronaut.server.port}")
     private int port;
@@ -60,15 +63,17 @@ public class AcceptanceTest {
 
     private static final String BODY_POST_MALFORMED_PRODUCTID_JSON = "{\"sapSiteCode\": }\"X\"}";
 
-    private static final String ERROR_MESSAGE_FOR_MALFORMED_JSON = "JSON parse error: Unexpected character ('}' (code 125))";
+    private static final String ERROR_MESSAGE_FOR_MALFORMED_JSON = "Invalid JSON: Unexpected character ('}' (code 125))";
 
     private final String mockSalesOrganisation = "1000";
 
     private static final String LOCATIONS_LOCATION_ID = "locations.locationId";
 
-    private LocationService mockLocationService = mock(LocationService.class);
+    @MockBean(LocationService.class)
+    public LocationService mockLocationService = mock(LocationService.class);
 
-    private LocationTimesUIService mockLocationTimesUIService = mock(LocationTimesUIService.class);
+    @MockBean(LocationTimesUIService.class)
+    public LocationTimesUIService mockLocationTimesUIService = mock(LocationTimesUIService.class);
 
     private final String mockLocationId = "0000000178945";
 
@@ -423,5 +428,6 @@ public class AcceptanceTest {
                 .body(MESSAGE, containsString(ERROR_MESSAGE_FOR_MALFORMED_JSON))
                 .and().body(MESSAGE, containsString("Error Reference:"));
     }
+
 
 }

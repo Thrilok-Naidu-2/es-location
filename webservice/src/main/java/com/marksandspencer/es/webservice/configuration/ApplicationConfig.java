@@ -97,7 +97,7 @@
 //    public TomcatServletWebServerFactory servletContainer() {
 //        final TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory();
 //        final LogbackValve logbackValve = new LogbackValve();
-//        logbackValve.setFilename("logback-access.xml");
+//        logbackValve.setFilename("logback.xml");
 //        tomcat.addContextValves(logbackValve);
 //        return tomcat;
 //    }

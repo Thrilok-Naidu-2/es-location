@@ -30,7 +30,7 @@ public class WeeklyScheduleExceptionLocationTime {
     //@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate validTo;
 
-    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonInclude // subject to correction
     @JsonProperty
     private WeeklyScheduleForExceptionLocationTime exception;
 
