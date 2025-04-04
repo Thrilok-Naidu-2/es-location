@@ -285,7 +285,9 @@ public class LocationFactory {
      *
      * @return Page<>{@link Location}
      */
-//    public static Page<Location> getLocations() {
-//        return new PageImpl<Location>(getLocationsList());
-//    }
+    //subject to correction
+    public static Page<Location> getLocations() {
+        List<Location> locations = getLocationsList();
+        return Page.of(locations, Pageable.from(0, locations.size()), (long) locations.size());
+    }
 }
