@@ -1,6 +1,7 @@
 package com.marksandspencer.es.webservice.domain;
 
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -192,6 +193,7 @@ public class Location {
 
     @JsonProperty
     //@BsonProperty("hfssDate")
+    @JsonFormat(pattern = "yyyy-MM-dd")
     @Schema(description = "Defines the date from which HFSS flag is being set for the site. Map from I0005/Site/HFSSDate in xml")
     //@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate hfssDate;

@@ -9,12 +9,14 @@ import com.marksandspencer.es.webservice.domain.group.enums.ParentGroupName;
 import io.micronaut.core.annotation.Introspected;
 import io.micronaut.data.annotation.Id;
 import io.micronaut.data.annotation.MappedEntity;
+import io.micronaut.data.annotation.MappedProperty;
 import io.micronaut.serde.annotation.Serdeable;
 import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.bson.BsonType;
+import org.bson.codecs.pojo.annotations.BsonProperty;
 import org.bson.codecs.pojo.annotations.BsonRepresentation;
 
 import java.util.List;
@@ -28,6 +30,7 @@ import java.util.List;
 public class LocationGroup {
 
     @Id
+    @BsonProperty("_id")  // subject to correction - need to check how it saves in the primary key in db, with _id or ID (should be _id in DB and ID in reponse)
     @JsonProperty("ID")
     @BsonRepresentation(BsonType.STRING)
     @Schema(description = "GLN of the associated locations. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK")

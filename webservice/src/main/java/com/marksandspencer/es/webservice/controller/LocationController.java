@@ -6,8 +6,12 @@ import com.github.fge.jackson.JsonLoader;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.github.fge.jsonschema.main.JsonSchemaFactory;
 import com.github.fge.jsonschema.main.JsonValidator;
+import com.marksandspencer.es.webservice.configuration.SpringPaginationMapper;
 import com.marksandspencer.es.webservice.domain.Location;
 import com.marksandspencer.es.webservice.domain.LocationListing;
+import com.marksandspencer.es.webservice.domain.pagination.LocationListingWrapper;
+import com.marksandspencer.es.webservice.domain.pagination.LocationResponseWrapper;
+import com.marksandspencer.es.webservice.domain.pagination.PaginationWrapper;
 import com.marksandspencer.es.webservice.domain.response.MessageResponse;
 import com.marksandspencer.es.webservice.domain.wrappers.request.LocationIds;
 import com.marksandspencer.es.webservice.domain.wrappers.request.SapSiteCodes;
@@ -26,10 +30,13 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.annotation.Nullable;
+import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
 
 import static io.swagger.v3.oas.annotations.enums.ParameterIn.QUERY;
 
@@ -44,6 +51,9 @@ public class LocationController {
 
     @Value("${paging.size.max}")
     private Integer maximumPageSizeForLocation = 1999;
+
+    @Inject
+    public SpringPaginationMapper springPaginationMapper;
 
     public LocationController(final LocationService locationService) {
         this.locationService = locationService;
@@ -67,11 +77,26 @@ public class LocationController {
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
     @Get(value = "/v1/listing", produces = "application/json")  // done
-    public HttpResponse<LocationListingListWrapper> getAllLocations(final Pageable pageable) {
+    public HttpResponse<LocationResponseWrapper> getAllLocations(final Pageable pageable) {
+        // Check if the page size exceeds the maximum limit
         if (pageable.getSize() > maximumPageSizeForLocation) {
             throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForLocation);
         }
-        return HttpResponse.ok(new LocationListingListWrapper(locationService.getLocationListing(pageable)));
+
+        // Get the paginated list of locations
+        Page<LocationListing> locationPage = locationService.getLocationListing(pageable);
+
+        // Convert the Page<LocationListing> to PaginationWrapper<LocationListing>
+        PaginationWrapper<LocationListing> paginatedResponse = springPaginationMapper.pagingResponseConverter(locationPage);
+
+        // Create a LocationListingWrapper object that contains the paginated data
+        LocationListingWrapper listingWrapper = new LocationListingWrapper(paginatedResponse);
+
+        // Create a LocationResponseWrapper with the "listing" key
+        LocationResponseWrapper responseWrapper = new LocationResponseWrapper(listingWrapper);
+
+        // Return the response
+        return HttpResponse.ok(responseWrapper);
     }
 
     /**
@@ -90,16 +115,31 @@ public class LocationController {
                     description = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
+//    public HttpResponse<LocationListingListWrapper> searchLocations(
+//            final Pageable pageable,
+//            @Nullable @QueryValue(value = "locationId") final String idRegex,
+//            @Nullable @QueryValue(value = "locationName") final String nameRegex,
+//            @Nullable @QueryValue(value = "salesOrganisation") final String salesOrgRegex) {
+//        if (pageable.getSize() > maximumPageSizeForLocation) {
+//            throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForLocation);
+//        }
+//        return HttpResponse.ok(new LocationListingListWrapper(locationService.searchLocations(idRegex, nameRegex, salesOrgRegex, pageable)));
+//    }
     public HttpResponse<LocationListingListWrapper> searchLocations(
             final Pageable pageable,
             @Nullable @QueryValue(value = "locationId") final String idRegex,
             @Nullable @QueryValue(value = "locationName") final String nameRegex,
             @Nullable @QueryValue(value = "salesOrganisation") final String salesOrgRegex) {
+
         if (pageable.getSize() > maximumPageSizeForLocation) {
             throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForLocation);
         }
-        return HttpResponse.ok(new LocationListingListWrapper(locationService.searchLocations(idRegex, nameRegex, salesOrgRegex, pageable)));
+
+        Page<LocationListing> locationPage = locationService.searchLocations(idRegex, nameRegex, salesOrgRegex, pageable);
+        PaginationWrapper<LocationListing> paginationWrapper = springPaginationMapper.pagingResponseConverter(locationPage);
+        return HttpResponse.ok(new LocationListingListWrapper(paginationWrapper));
     }
+
 
     //subject to correction
     /**

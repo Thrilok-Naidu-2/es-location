@@ -9,4 +9,6 @@ import io.micronaut.data.repository.CrudRepository;
 public interface LocationTimesUIRepository extends CrudRepository<LocationTimesUI, String> {
 
     LocationTimesUI findBySapSiteCode(String sapSiteCode);
+
+    void deleteByLocationId(String locationId); //subject to correction - added for integration test
 }

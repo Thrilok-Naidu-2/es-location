@@ -2,6 +2,7 @@ package com.marksandspencer.es.webservice.configuration;
 
 import io.micronaut.context.annotation.Configuration;
 import io.micronaut.context.annotation.ConfigurationProperties;
+import jakarta.inject.Singleton;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
