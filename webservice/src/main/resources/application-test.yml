@@ -1,0 +1,3 @@
+mongodb:
+  package-names:
+    - com.marksandspencer.es.webservice.domain
