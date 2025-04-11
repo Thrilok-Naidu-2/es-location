@@ -17,7 +17,7 @@ public class LocationTimesServiceImpl implements LocationTimesService {
         this.locationTimesRepository = locationTimesRepository;
     }
 
-    //subject to correction : Should implement error handling for no found case etc.
+    //subject to correction : Should implement error handling for not found case etc.
     @Override
     public LocationTimes getLocationTimesById(final String locationId) {
         final Optional<LocationTimes> optionalLocationTimes = locationTimesRepository.findById(locationId);

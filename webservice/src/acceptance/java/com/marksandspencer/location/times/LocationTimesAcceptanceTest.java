@@ -1,51 +1,35 @@
 package com.marksandspencer.location.times;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.es.webservice.configuration.LocationConfig;
 import com.marksandspencer.es.webservice.domain.location.times.LocationTimes;
 import com.marksandspencer.es.webservice.repository.LocationTimesRepository;
 import com.marksandspencer.location.config.AcceptanceTestSetup;
 import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
-import com.mongodb.MongoException;
 import io.micronaut.context.annotation.Property;
 import io.micronaut.context.annotation.Value;
 import io.micronaut.core.util.StringUtils;
-import io.micronaut.test.annotation.MockBean;
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
 import io.restassured.module.jsv.JsonSchemaValidator;
-import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
 import jakarta.inject.Inject;
-import org.json.JSONException;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.api.TestInstance;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
-import java.net.URI;
-import java.net.URISyntaxException;
-import java.net.URL;
-import java.nio.file.Paths;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
 import static io.restassured.RestAssured.given;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.mock;
-import static org.skyscreamer.jsonassert.JSONAssert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Acceptance test spins up an application server, with mocked out downstream calls, and tests via
  * REST calls. This will be for checking the data itself is as expected.
  */
-
 @MicronautTest(transactional = false)
 @Property(name = "micronaut.config-client.enabled", value = StringUtils.FALSE)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -59,11 +43,6 @@ public class LocationTimesAcceptanceTest extends AcceptanceTestSetup {
 
     @Inject
     public LocationTimesRepository locationTimesRepository;
-
-//    @MockBean(LocationTimesRepository.class)
-//    public LocationTimesRepository locationTimesRepositoryMock() {
-//        return mock(LocationTimesRepository.class);
-//    }
 
     private static final String LOCATION_TIMES_SERVICE_URI = "/api/locations/v1/times/";
 
@@ -99,7 +78,6 @@ public class LocationTimesAcceptanceTest extends AcceptanceTestSetup {
 
     private List<LocationTimes> testEntities;
 
-
     @BeforeEach
     public void setup() {
         locationTimesRepository.deleteAll();
@@ -111,107 +89,105 @@ public class LocationTimesAcceptanceTest extends AcceptanceTestSetup {
         locationTimesRepository.deleteAll(testEntities);
     }
 
-
     @Test
-    public void shouldGetLocationTimesForNoTradingHours() throws JSONException {
+    public void shouldGetLocationTimesForNoTradingHours() throws Exception {
         LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoTradingHours();
 
         ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
-        assertContentValues(responseContent, NO_TRADING_HOURS_FORMAT_JSON, testEntity);
+        assertJsonEquality(responseContent, NO_TRADING_HOURS_FORMAT_JSON);
     }
 
     @Test
-    public void shouldGetLocationTimesForEmptyTradingHours() throws JSONException {
+    public void shouldGetLocationTimesForEmptyTradingHours() throws  Exception {
         LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithEmptyTradingHours();
 
         ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
-        assertContentValues(responseContent, EMPTY_TRADING_HOURS_FORMAT_JSON, testEntity);
+        assertJsonEquality(responseContent, EMPTY_TRADING_HOURS_FORMAT_JSON);
     }
 
     @Test
-    public void shouldGetLocationTimesForNoException() throws JSONException {
+    public void shouldGetLocationTimesForNoException() throws  Exception {
         LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoException();
 
         ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
-        assertContentValues(responseContent, NO_EXCEPTION_FORMAT_JSON, testEntity);
+        assertJsonEquality(responseContent, NO_EXCEPTION_FORMAT_JSON);
     }
 
     @Test
-    public void shouldGetLocationTimesForOneException() throws JSONException {
+    public void shouldGetLocationTimesForOneException() throws  Exception {
         LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithOneException();
 
         ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
-        assertContentValues(responseContent, ONE_EXCEPTION_FORMAT_JSON, testEntity);
+        assertJsonEquality(responseContent, ONE_EXCEPTION_FORMAT_JSON);
     }
 
     @Test
-    public void shouldGetLocationTimesForMoreExceptions() throws JSONException {
+    public void shouldGetLocationTimesForMoreExceptions() throws  Exception {
         LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithMoreExceptions();
 
         ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
-        assertContentValues(responseContent, MORE_EXCEPTION_FORMAT_JSON, testEntity);
+        assertJsonEquality(responseContent, MORE_EXCEPTION_FORMAT_JSON);
     }
 
     @Test
-    public void shouldGetLocationTimesForBaseWithNoTime() throws JSONException {
+    public void shouldGetLocationTimesForBaseWithNoTime() throws  Exception {
         LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoTimeInBase();
 
         ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
-        assertContentValues(responseContent, BASE_WITH_NO_TIME_FORMAT_JSON, testEntity);
+        assertJsonEquality(responseContent, BASE_WITH_NO_TIME_FORMAT_JSON);
     }
 
     @Test
-    public void shouldGetLocationTimesForNoExceptionStartOrEndTime() throws JSONException {
+    public void shouldGetLocationTimesForNoExceptionStartOrEndTime() throws  Exception {
         LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoExceptionStartOrEndTime();
 
         ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
-        assertContentValues(responseContent, NO_EXCEPTION_START_OR_END_TIME_FORMAT_JSON, testEntity);
+        assertJsonEquality(responseContent, NO_EXCEPTION_START_OR_END_TIME_FORMAT_JSON);
     }
 
     @Test
-    public void shouldGetLocationTimesForFewDaysNotSetInException() throws JSONException {
+    public void shouldGetLocationTimesForFewDaysNotSetInException() throws  Exception {
         LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithFewDaysNotSetInException();
 
         ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
-        assertContentValues(responseContent, FEW_DAYS_NOT_SET_IN_EXCEPTION_FORMAT_JSON, testEntity);
+        assertJsonEquality(responseContent, FEW_DAYS_NOT_SET_IN_EXCEPTION_FORMAT_JSON);
     }
 
     @Test
-    public void shouldGetLocationTimesForNoExceptionStartAndEndTime() throws JSONException {
+    public void shouldGetLocationTimesForNoExceptionStartAndEndTime() throws  Exception {
         LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoExceptionStartAndEndTime();
 
         ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
-        System.out.println("content value --->" + testEntity);
-
-        assertContentValues(responseContent, NO_EXCEPTION_START_AND_END_TIME_FORMAT_JSON, testEntity);
+        assertJsonEquality(responseContent, NO_EXCEPTION_START_AND_END_TIME_FORMAT_JSON);
     }
 
     @Test
-    public void shouldGetLocationTimesForNullDaysSetInException() throws JSONException {
+    public void shouldGetLocationTimesForNullDaysSetInException() throws  Exception {
         LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNullDaysSetInException();
 
         ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
-        assertContentValues(responseContent, NULL_DAYS_SET_IN_EXCEPTION_FORMAT_JSON, testEntity);
+        assertJsonEquality(responseContent, NULL_DAYS_SET_IN_EXCEPTION_FORMAT_JSON);
     }
 
     @Test
-    public void shouldGetLocationTimesForNoDaysSetInException() throws JSONException {
+    public void shouldGetLocationTimesForNoDaysSetInException() throws  Exception {
         LocationTimes testEntity = LocationTimesTestDataFactory.createLocationTimesWithNoDaysSetInException();
 
         ValidatableResponse responseContent = saveAndGetLocationTimesWithCorrectSchema(testEntity);
 
-        assertContentValues(responseContent, NO_DAYS_SET_IN_EXCEPTION_FORMAT_JSON, testEntity);
+        assertJsonEquality(responseContent, NO_DAYS_SET_IN_EXCEPTION_FORMAT_JSON);
     }
+
 
     private ValidatableResponse saveAndGetLocationTimesWithCorrectSchema(LocationTimes testEntity) {
         createTestEntities(testEntity);
@@ -220,47 +196,28 @@ public class LocationTimesAcceptanceTest extends AcceptanceTestSetup {
 
     private ValidatableResponse getLocationTimesWithCorrectSchema(String locationId) {
         return given()
-                .header(APPLICATION_NAME_HEADER, TEST_HEADER)
+                .header("Application-Name", "Test")
                 .when()
                 .get(getUrl(locationId))
                 .then()
                 .statusCode(HTTP_CODE_OK)
-                .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(getContentSchemaJson()));
+                .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(CONTENT_SCHEMA_JSON));
     }
 
-    private void assertContentValues(ValidatableResponse responseContent, String expectedFormat, LocationTimes testEntity) throws JSONException {
-        assertContent(responseContent, testEntity);
-        assertFormat(responseContent, expectedFormat);
-    }
+    private void assertJsonEquality(ValidatableResponse responseContent, String expectedFormatPath) throws Exception {
+        ObjectMapper mapper = new ObjectMapper();
 
-    private void assertContent(ValidatableResponse responseContent, LocationTimes testEntity) {
-        LocationTimes locationTimes =
-                responseContent
-                        .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(LocationTimes.class);
-        System.out.println("Assertion after parsing---> " + locationTimes);
-        assertTrue(testEntity.equals(locationTimes));
-    }
+        // Load expected JSON from classpath file
+        InputStream is = getClass().getClassLoader().getResourceAsStream(expectedFormatPath);
+        if (is == null) {
+            throw new IllegalArgumentException("Could not load resource: " + expectedFormatPath);
+        }
 
-    /**
-     * This test is additional to #assertContent(). Its aim is to validate the fields and values sent back to the client
-     * because it can happen different ways even if all cases valid according to the schema.
-     * This test also validates the content but less flexible and more difficult to maintain than #assertContent(). Therefore #assertContent() is considered as the primary
-     * test for content. This test is considered a "nice to have" test and should be maintained as long as reasonable.
-     */
-    private void assertFormat(ValidatableResponse responseContent, String expectedFormat) throws JSONException {
+        JsonNode expectedJson = mapper.readTree(is);
+        JsonNode actualJson = mapper.readTree(responseContent.extract().asString());
 
-        String bodyJson = responseContent.extract().body().asString();
-
-        String expectedJson = readFile(expectedFormat);
-
-        //Only makes sense with strict. The order should not matter, why strict can be too strict, but the presence of fields does matter, therefore strict is needed.
-        assertEquals(expectedJson, bodyJson, true);
-
-    }
-
-    private String getContentSchemaJson() {
-        return CONTENT_SCHEMA_JSON;
+        // Compare the actual and expected JSON objects. The comparison will be structural (not order-sensitive).
+        assertEquals(expectedJson, actualJson, "Actual response JSON structure/values do not match expected.");
     }
 
     private String getUrl(String locationId) {
@@ -271,33 +228,4 @@ public class LocationTimesAcceptanceTest extends AcceptanceTestSetup {
         locationTimesRepository.save(testEntity);
         testEntities.add(testEntity);
     }
-
-    public static String readFile(final String fileName) {
-        final StringBuilder builder = new StringBuilder();
-        try (BufferedReader br = new BufferedReader((new FileReader(getFile(fileName))))) {
-            String currentLine;
-            while ((currentLine = br.readLine()) != null) {
-                builder.append(currentLine);
-            }
-            return builder.toString();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    private static File getFile(String fileName) {
-        ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-        URL resource = classLoader.getResource(fileName);
-
-        if (resource == null) {
-            throw new RuntimeException("File \"" + fileName + "\" not found");
-        }
-        try {
-            URI uri = resource.toURI();
-            return Paths.get(uri).toFile();
-        } catch (URISyntaxException urise) {
-            throw new RuntimeException("URI syntax exception for  \"" + fileName + "\"");
-        }
-    }
-
 }

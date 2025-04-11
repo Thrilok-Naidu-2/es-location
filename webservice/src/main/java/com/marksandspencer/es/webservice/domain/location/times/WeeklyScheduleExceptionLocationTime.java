@@ -1,13 +1,17 @@
 package com.marksandspencer.es.webservice.domain.location.times;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import io.micronaut.core.annotation.Introspected;
+import io.micronaut.data.annotation.MappedProperty;
 import io.micronaut.serde.annotation.Serdeable;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.bson.codecs.pojo.annotations.BsonProperty;
+
 import java.time.LocalDate;
 
 @JsonPropertyOrder({
@@ -21,18 +25,22 @@ import java.time.LocalDate;
 public class WeeklyScheduleExceptionLocationTime {
 
     @JsonProperty
-    //@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    //@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate validFrom;
 
     @JsonProperty
-    //@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    //@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate validTo;
 
-    @JsonInclude // subject to correction
+    //original
+//    @JsonProperty
+//    //@JsonInclude(JsonInclude.Include.NON_NULL)
+//    @JsonInclude
+//    private WeeklyScheduleForExceptionLocationTime exception;
+
     @JsonProperty
-    private WeeklyScheduleForExceptionLocationTime exception;
+    //@JsonInclude(JsonInclude.Include.NON_NULL)
+    private WeeklySchedule exception;
 
     public WeeklyScheduleExceptionLocationTime() {
     }
@@ -59,15 +67,31 @@ public class WeeklyScheduleExceptionLocationTime {
         this.validTo = validTo;
     }
 
+
+    //original
     public WeeklySchedule getException() {
         return exception;
     }
 
-    public void setException(final WeeklyScheduleForExceptionLocationTime exception) {
+//    public WeeklyScheduleForExceptionLocationTime getException() {
+//        return exception; //subject to correction
+//    }
+
+    //original
+//    public void setException(final WeeklyScheduleForExceptionLocationTime exception) {
+//        this.exception = isAnyDaySet(exception) ? exception : null;
+//    }
+
+    public void setException(final WeeklySchedule exception) {
         this.exception = isAnyDaySet(exception) ? exception : null;
     }
 
-    private static boolean isAnyDaySet(final WeeklyScheduleForExceptionLocationTime exception) {
+    //original
+//    private static boolean isAnyDaySet(final WeeklyScheduleForExceptionLocationTime exception) {
+//        return exception != null && (exception.getSunday() != null || exception.getMonday() != null || exception.getTuesday() != null || exception.getWednesday() != null || exception.getThursday() != null || exception.getFriday() != null || exception.getSaturday() != null);
+//    }
+
+    private static boolean isAnyDaySet(final WeeklySchedule exception) {
         return exception != null && (exception.getSunday() != null || exception.getMonday() != null || exception.getTuesday() != null || exception.getWednesday() != null || exception.getThursday() != null || exception.getFriday() != null || exception.getSaturday() != null);
     }
 
