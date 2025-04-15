@@ -8,10 +8,27 @@ import lombok.Data;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({"listing"})
 public class LocationResponseWrapper {
+    private LocationsWrapper locations;
 
-    private LocationListingWrapper listing;
+    public LocationResponseWrapper(LocationsWrapper locations) {
+        this.locations = locations;
+    }
 
-    public LocationResponseWrapper(LocationListingWrapper listing) {
-        this.listing = listing;
+    public LocationsWrapper getLocations() {
+        return locations;
+    }
+
+    public void setLocations(LocationsWrapper locations) {
+        this.locations = locations;
     }
 }
+
+
+//public class LocationResponseWrapper {
+//
+//    private LocationListingWrapper listing;
+//
+//    public LocationResponseWrapper(LocationListingWrapper listing) {
+//        this.listing = listing;
+//    }
+//}

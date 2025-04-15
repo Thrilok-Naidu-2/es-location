@@ -1,9 +1,8 @@
 plugins {
-    id("com.github.johnrengelman.shadow") version "8.1.1"
 //    id("io.micronaut.application") version "4.4.4" //subject to correction
-    id("io.micronaut.minimal.application") version "4.4.4" //subject to correction
-    id("io.micronaut.aot") version "4.4.4"
-//    id("checkstyle")
+    id("io.micronaut.minimal.application") version "4.5.0" //subject to correction
+    id("io.micronaut.aot") version "4.5.0"
+    id("checkstyle")
     id("com.google.cloud.tools.jib") version "3.4.4"
     id("com.marksandspencer.acceptance-test") version "7.3.3"
     id("com.marksandspencer.integration-test") version "7.3.3"
@@ -32,18 +31,18 @@ run {
     systemProperties = System.properties
 }
 
-//checkstyle {
-//    configFile = file("${rootDir}/config/checkstyle/checkstyle.xml")
-//    // Change this boolean to see or not see violations in the console
-//    showViolations true
-//    // This fails the checkstyle if there are any warnings
-//    maxWarnings = 0
-//    // Change this to true to ignore warnings and continue the build, default:false
-//    ignoreFailures false
-//    // version of checkstyle to use. Gradle uses older version
-//    toolVersion "10.12.4"
-//    // Use own project checkstyle config, is found at the default checkstyle path config/checkstyle/checkstyle.xml
-//}
+checkstyle {
+    configFile = file("${rootDir}/config/checkstyle/checkstyle.xml")
+    // Change this boolean to see or not see violations in the console
+    showViolations true
+    // This fails the checkstyle if there are any warnings
+    maxWarnings = 0
+    // Change this to true to ignore warnings and continue the build, default:false
+    ignoreFailures false
+    // version of checkstyle to use. Gradle uses older version
+    toolVersion "10.12.4"
+    // Use own project checkstyle config, is found at the default checkstyle path config/checkstyle/checkstyle.xml
+}
 
 
 //checkstyleMain.enabled = true
@@ -111,18 +110,18 @@ dependencies {
     testImplementation("org.mockito:mockito-core:5.14.2")
     testImplementation("io.rest-assured:json-schema-validator")
     testImplementation("io.rest-assured:rest-assured:5.5.0")
+    testImplementation("org.apache.httpcomponents.client5:httpclient5:5.5-alpha1")
 
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
     acceptanceTestImplementation("org.testcontainers:junit-jupiter:1.20.4")
     acceptanceTestImplementation("org.skyscreamer:jsonassert:2.0-rc1")
     acceptanceTestImplementation("org.json:json:20250107")
 
-
 }
 
 java {
-    sourceCompatibility = JavaVersion.toVersion("17")
-    targetCompatibility = JavaVersion.toVersion("17")
+    sourceCompatibility = JavaVersion.toVersion("21")
+    targetCompatibility = JavaVersion.toVersion("21")
 }
 
 jar {

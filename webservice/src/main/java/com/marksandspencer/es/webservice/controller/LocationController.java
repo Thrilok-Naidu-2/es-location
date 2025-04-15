@@ -11,6 +11,7 @@ import com.marksandspencer.es.webservice.domain.Location;
 import com.marksandspencer.es.webservice.domain.LocationListing;
 import com.marksandspencer.es.webservice.domain.pagination.LocationListingWrapper;
 import com.marksandspencer.es.webservice.domain.pagination.LocationResponseWrapper;
+import com.marksandspencer.es.webservice.domain.pagination.LocationsWrapper;
 import com.marksandspencer.es.webservice.domain.pagination.PaginationWrapper;
 import com.marksandspencer.es.webservice.domain.response.MessageResponse;
 import com.marksandspencer.es.webservice.domain.wrappers.request.LocationIds;
@@ -78,24 +79,15 @@ public class LocationController {
                             + "Multiple sort criteria are supported.")})
     @Get(value = "/v1/listing", produces = "application/json")  // done
     public HttpResponse<LocationResponseWrapper> getAllLocations(final Pageable pageable) {
-        // Check if the page size exceeds the maximum limit
         if (pageable.getSize() > maximumPageSizeForLocation) {
             throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForLocation);
         }
-
-        // Get the paginated list of locations
         Page<LocationListing> locationPage = locationService.getLocationListing(pageable);
-
-        // Convert the Page<LocationListing> to PaginationWrapper<LocationListing>
         PaginationWrapper<LocationListing> paginatedResponse = springPaginationMapper.pagingResponseConverter(locationPage);
-
-        // Create a LocationListingWrapper object that contains the paginated data
         LocationListingWrapper listingWrapper = new LocationListingWrapper(paginatedResponse);
+        LocationsWrapper locationsWrapper = new LocationsWrapper(listingWrapper);
+        LocationResponseWrapper responseWrapper = new LocationResponseWrapper(locationsWrapper);
 
-        // Create a LocationResponseWrapper with the "listing" key
-        LocationResponseWrapper responseWrapper = new LocationResponseWrapper(listingWrapper);
-
-        // Return the response
         return HttpResponse.ok(responseWrapper);
     }
 
@@ -115,17 +107,7 @@ public class LocationController {
                     description = "Sorting criteria in the format: property(,asc|desc). "
                             + "Default sort order is ascending. "
                             + "Multiple sort criteria are supported.")})
-//    public HttpResponse<LocationListingListWrapper> searchLocations(
-//            final Pageable pageable,
-//            @Nullable @QueryValue(value = "locationId") final String idRegex,
-//            @Nullable @QueryValue(value = "locationName") final String nameRegex,
-//            @Nullable @QueryValue(value = "salesOrganisation") final String salesOrgRegex) {
-//        if (pageable.getSize() > maximumPageSizeForLocation) {
-//            throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForLocation);
-//        }
-//        return HttpResponse.ok(new LocationListingListWrapper(locationService.searchLocations(idRegex, nameRegex, salesOrgRegex, pageable)));
-//    }
-    public HttpResponse<LocationListingListWrapper> searchLocations(
+    public HttpResponse<LocationResponseWrapper> searchLocations(
             final Pageable pageable,
             @Nullable @QueryValue(value = "locationId") final String idRegex,
             @Nullable @QueryValue(value = "locationName") final String nameRegex,
@@ -137,7 +119,12 @@ public class LocationController {
 
         Page<LocationListing> locationPage = locationService.searchLocations(idRegex, nameRegex, salesOrgRegex, pageable);
         PaginationWrapper<LocationListing> paginationWrapper = springPaginationMapper.pagingResponseConverter(locationPage);
-        return HttpResponse.ok(new LocationListingListWrapper(paginationWrapper));
+
+        LocationListingWrapper listingWrapper = new LocationListingWrapper(paginationWrapper);
+        LocationsWrapper locationsWrapper = new LocationsWrapper(listingWrapper);
+        LocationResponseWrapper responseWrapper = new LocationResponseWrapper(locationsWrapper);
+
+        return HttpResponse.ok(responseWrapper);
     }
 
 
