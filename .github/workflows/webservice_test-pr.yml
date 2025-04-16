@@ -29,6 +29,7 @@ jobs:
           path: git-repo
 
       - name: Cache Gradle Dependencies
+        if: ${{ always() }}
         uses: actions/cache@v4
         with:
           path: |
