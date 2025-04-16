@@ -26,7 +26,8 @@ import java.util.List;
 @Introspected
 @Serdeable.Serializable
 @Serdeable.Deserializable
-@MappedEntity(value = "LocationTimesUI_v1")
+//@MappedEntity(value = "LocationTimesUI_v1")
+@MappedEntity(value = "#{ T(com.marksandspencer.es.dataextract.configuration.ApplicationConfig).getLocationTimesUiCollection()}")
 public class LocationTimesUI {
 
     @JsonProperty
