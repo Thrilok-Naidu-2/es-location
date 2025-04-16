@@ -3,6 +3,7 @@ package com.marksandspencer.location.controller;
 import com.marksandspencer.es.webservice.configuration.LocationConfig;
 import com.marksandspencer.es.webservice.service.LocationService;
 import com.marksandspencer.es.webservice.service.LocationTimesUIService;
+import io.micronaut.test.annotation.MockBean;
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -14,6 +15,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.mockito.Mockito.mock;
 
 @MicronautTest(transactional = false)
 public class ExceptionControllerTest {
@@ -21,11 +23,11 @@ public class ExceptionControllerTest {
     @Inject
     private LocationConfig locationConfig;
 
-    @Inject
-    private LocationService locationService;
+    @MockBean(LocationService.class)
+    public LocationService locationService = mock(LocationService.class);
 
-    @Inject
-    private LocationTimesUIService locationTimesUIService;
+    @MockBean(LocationTimesUIService.class)
+    public LocationTimesUIService locationTimesUIService = mock(LocationTimesUIService.class);
 
     @Inject
     RequestSpecification spec;
