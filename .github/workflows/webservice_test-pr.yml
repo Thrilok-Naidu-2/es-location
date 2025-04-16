@@ -28,8 +28,7 @@ jobs:
         with:
           path: git-repo
 
-      - name: Cache Gradle Dependencies
-        if: ${{ always() }}
+      - name: Cache Dependencies
         uses: actions/cache@v4
         with:
           path: |
@@ -55,7 +54,7 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: test
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dmongodb.uri=$ES_DEV_MONGO_URI
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           GRADLE_OPTS: -Dorg.gradle.native=false
@@ -64,7 +63,6 @@ jobs:
           AZURE_TENANT_ID: ${{ secrets.AZ_TENANT_ID_NPSP }}
           AZURE_CLIENT_SECRET: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
           AZURE_VAULT_URL: ${{ secrets.AZ_NON_PROD_VAULT_URL}}
-          ES_DEV_MONGO_URI: ${{env.ES-DEV-MONGO-URI}}
 
       - name: ========== Run Acceptance Test Using Composite workflow ==========
         if: ${{ always() }}

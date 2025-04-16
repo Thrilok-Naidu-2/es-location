@@ -1,6 +1,7 @@
 package com.marksandspencer.location;
 
 
+import com.marksandspencer.es.webservice.Application;
 import com.marksandspencer.es.webservice.configuration.LocationConfig;
 import com.marksandspencer.es.webservice.domain.Location;
 import com.marksandspencer.es.webservice.domain.LocationGroup;
@@ -41,7 +42,7 @@ import static org.mockito.Mockito.mock;
 /**
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
  */
-@MicronautTest(transactional = false)
+@MicronautTest(transactional = false, application = Application.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class DownstreamIntegrationTest {
 
