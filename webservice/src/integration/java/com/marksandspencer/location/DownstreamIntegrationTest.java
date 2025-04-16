@@ -42,7 +42,7 @@ import static org.mockito.Mockito.mock;
  */
 @MicronautTest(transactional = false)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-public class DownstreamIntegrationTest implements TestPropertyProvider {
+public class DownstreamIntegrationTest {
 
     private static final String V1 = "v1/";
 
@@ -65,9 +65,6 @@ public class DownstreamIntegrationTest implements TestPropertyProvider {
 
     @Value("${micronaut.server.port}")
     private int port;
-
-    @Value("${mongodb.uri}")
-    private String mongoPath;
 
     private String path;
 
@@ -273,10 +270,5 @@ public class DownstreamIntegrationTest implements TestPropertyProvider {
                 .then()
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-location-group-200.example.json"));
-    }
-
-    @Override
-    public @NonNull Map<String, String> getProperties() {
-        return Map.of("mongodb.uri", mongoPath);
     }
 }
