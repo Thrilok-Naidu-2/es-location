@@ -1,4 +1,4 @@
-package com.marksandspencer.location;
+package com.marksandspencer.location.integrationTest;
 
 
 import com.marksandspencer.es.webservice.configuration.LocationConfig;
@@ -11,6 +11,7 @@ import com.marksandspencer.es.webservice.repository.LocationGroupRepository;
 import com.marksandspencer.es.webservice.repository.LocationRepository;
 import com.marksandspencer.es.webservice.repository.LocationTimesRepository;
 import com.marksandspencer.es.webservice.repository.LocationTimesUIRepository;
+import com.marksandspencer.location.config.AcceptanceTestSetup;
 import com.marksandspencer.location.testdata.LocationGroupFactory;
 import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
 import com.marksandspencer.location.testdata.LocationTimesUIFactory;
@@ -42,9 +43,10 @@ import static org.mockito.Mockito.mock;
 /**
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
  */
-@MicronautTest
+@MicronautTest(transactional = false)
+@Property(name = "micronaut.config-client.enabled", value = StringUtils.FALSE)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-public class DownstreamIntegrationTest {
+public class ContainerizedIntegrationTest extends AcceptanceTestSetup {
 
     private static final String V1 = "v1/";
 
@@ -67,9 +69,6 @@ public class DownstreamIntegrationTest {
 
     @Value("${micronaut.server.port}")
     private int port;
-
-    @Value("${mongodb.uri}")
-    private String mongouri;
 
     private String path;
 
@@ -118,11 +117,6 @@ public class DownstreamIntegrationTest {
     }
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
-
-    @PostConstruct
-    public void setUpEnv() {
-        System.setProperty("mongodb.uri", mongouri);
-    }
 
     @BeforeAll
     public void setup() {
