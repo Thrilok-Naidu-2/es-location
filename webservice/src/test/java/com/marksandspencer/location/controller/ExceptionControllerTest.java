@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
-@MicronautTest
+@MicronautTest(transactional = false)
 public class ExceptionControllerTest {
 
     @Inject
