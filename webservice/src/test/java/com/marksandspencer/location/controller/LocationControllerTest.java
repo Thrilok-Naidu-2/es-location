@@ -202,12 +202,10 @@ public class LocationControllerTest {
         verify(locationService, times(1)).searchLocations(eq(mockedLocationId), eq(locationName), eq(null), any());
     }
 
-
-    //subject to correction - fix later - pending
-    /*@Test
+    @Test
     public void shouldGetBadRequestForPageSizeExceedingMaxLimitForSearchLocations() {
         Integer maximumPageSizeForLocation = 1999;
-        when(locationService.getLocationListing(any())).thenThrow(new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForLocation));
+        when(locationService.searchLocations(any(), any(), any(), any())).thenThrow(new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForLocation));
         spec
                 .accept("application/json")
                 .queryParam("size", "2000")
@@ -215,7 +213,7 @@ public class LocationControllerTest {
                 .get(LOCATION_PATH + "search?locationId=" + mockedLocationId + "&locationName=")
                 .then()
                 .statusCode(HttpStatus.SC_BAD_REQUEST);
-    }*/
+    }
 
     @Test
     public void shouldFindByLocationNameMatchesRegexForJson() {
