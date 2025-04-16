@@ -14,3 +14,4 @@ out/
 .classpath
 .factorypath
 /dataextract/src/main/resources/bootstrap.yml
+/webservice/src/main/resources/bootstrap.yml

@@ -24,8 +24,7 @@ import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-@MicronautTest
-//@Requires(property = "mockito.test.enabled", defaultValue = StringUtils.FALSE, value = StringUtils.TRUE)
+@MicronautTest(transactional = false)
 public class LocationControllerTest {
 
     private static final String LOCATION_PATH = "/api/locations/v1/";

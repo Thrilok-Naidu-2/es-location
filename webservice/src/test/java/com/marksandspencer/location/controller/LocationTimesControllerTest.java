@@ -26,7 +26,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-@MicronautTest
+@MicronautTest(transactional = false)
 public class LocationTimesControllerTest {
 
     private static final String LOCATION_PATH = "/api/locations/v1/times/";

@@ -40,7 +40,7 @@ import static org.mockito.Mockito.mock;
 /**
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
  */
-@MicronautTest
+@MicronautTest(transactional = false)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class DownstreamIntegrationTest {
 
