@@ -40,7 +40,7 @@ micronaut:
         mapping: /swagger-ui/**
 
 mongodb:
-  uri: ${ES-DEV-MONGO-URI:mongodb://localhost:27017/fallback}
+  uri: ${ES-DEV-MONGO-URI}
   package-names:
     - com.marksandspencer.es.webservice.domain
 
