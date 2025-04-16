@@ -27,6 +27,7 @@ import io.restassured.config.SSLConfig;
 import jakarta.inject.Inject;
 import org.junit.jupiter.api.*;
 
+import javax.swing.table.TableRowSorter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -49,16 +50,16 @@ public class DownstreamIntegrationTest {
     private static final String DEFAULT_LOCATION_ID = LocationFactory.DEFAULT_LOCATION_ID;
 
     @Inject
-    private LocationTimesRepository locationTimesRepository;
+    public LocationTimesRepository locationTimesRepository;
 
     @Inject
-    private LocationRepository locationRepository;
+    public LocationRepository locationRepository;
 
     @Inject
-    private LocationGroupRepository locationGroupRepository;
+    public LocationGroupRepository locationGroupRepository;
 
     @Inject
-    private LocationTimesUIRepository locationTimesUIRepository; //added for getLocationUpdate test clean up
+    public LocationTimesUIRepository locationTimesUIRepository; //added for getLocationUpdate test clean up
 
     @Inject
     private LocationConfig locationConfig;
