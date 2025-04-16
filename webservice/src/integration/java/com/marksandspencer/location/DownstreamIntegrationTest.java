@@ -1,7 +1,6 @@
 package com.marksandspencer.location;
 
 
-import com.marksandspencer.es.webservice.Application;
 import com.marksandspencer.es.webservice.configuration.LocationConfig;
 import com.marksandspencer.es.webservice.domain.Location;
 import com.marksandspencer.es.webservice.domain.LocationGroup;
@@ -25,6 +24,7 @@ import io.micronaut.transaction.annotation.Transactional;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
+import jakarta.annotation.PostConstruct;
 import jakarta.inject.Inject;
 import org.junit.jupiter.api.*;
 
@@ -42,7 +42,7 @@ import static org.mockito.Mockito.mock;
 /**
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
  */
-@MicronautTest(transactional = false, application = Application.class)
+@MicronautTest
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class DownstreamIntegrationTest {
 
@@ -51,22 +51,25 @@ public class DownstreamIntegrationTest {
     private static final String DEFAULT_LOCATION_ID = LocationFactory.DEFAULT_LOCATION_ID;
 
     @Inject
-    public LocationTimesRepository locationTimesRepository;
+    private LocationTimesRepository locationTimesRepository;
 
     @Inject
-    public LocationRepository locationRepository;
+    private LocationRepository locationRepository;
 
     @Inject
-    public LocationGroupRepository locationGroupRepository;
+    private LocationGroupRepository locationGroupRepository;
 
     @Inject
-    public LocationTimesUIRepository locationTimesUIRepository; //added for getLocationUpdate test clean up
+    private LocationTimesUIRepository locationTimesUIRepository; //added for getLocationUpdate test clean up
 
     @Inject
     private LocationConfig locationConfig;
 
     @Value("${micronaut.server.port}")
     private int port;
+
+    @Value("${mongodb.uri}")
+    private String mongouri;
 
     private String path;
 
@@ -115,6 +118,11 @@ public class DownstreamIntegrationTest {
     }
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+
+    @PostConstruct
+    public void setUpEnv() {
+        System.setProperty("mongodb.uri", mongouri);
+    }
 
     @BeforeAll
     public void setup() {
