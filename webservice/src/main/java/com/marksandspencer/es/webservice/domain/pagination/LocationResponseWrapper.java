@@ -22,13 +22,3 @@ public class LocationResponseWrapper {
         this.locations = locations;
     }
 }
-
-
-//public class LocationResponseWrapper {
-//
-//    private LocationListingWrapper listing;
-//
-//    public LocationResponseWrapper(LocationListingWrapper listing) {
-//        this.listing = listing;
-//    }
-//}

@@ -21,8 +21,7 @@ import lombok.Setter;
         "unpaged"
 })
 @Introspected
-@Serdeable.Serializable
-@Serdeable.Deserializable
+@Serdeable
 public class Pageable {
 
     private Integer pageNumber;

@@ -8,6 +8,7 @@ import io.micronaut.core.annotation.Introspected;
 import io.micronaut.data.annotation.MappedEntity;
 import io.micronaut.serde.annotation.Serdeable;
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Data;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -22,10 +23,9 @@ import java.time.Instant;
         "blockFromDate",
         "blockToDate"
         })
-//@MappedEntity(value = "LocationStatus")
 @Introspected
-@Serdeable.Serializable
-@Serdeable.Deserializable
+@Serdeable
+@Data
 public class LocationStatus {
 
     @JsonProperty
@@ -34,72 +34,10 @@ public class LocationStatus {
 
     @JsonProperty
     @Schema(description = "Just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockFromDate")
-    //@JsonSerialize(using = CustomInstantIsoSerializer.class)
     private Instant blockFromDate;
 
     @JsonProperty
     @Schema(description = "Just a date. Values only valid when the Location Status is Temporary Closure. Mapping I005/Site/Layout/BlockToDate")
-    //@JsonSerialize(using = CustomInstantIsoSerializer.class)
     private Instant blockToDate;
 
-    public String getBlockingReason() {
-        return blockingReason;
-    }
-
-    public void setBlockingReason(final String blockingReason) {
-        this.blockingReason = blockingReason;
-    }
-
-    public Instant getBlockFromDate() {
-        return blockFromDate;
-    }
-
-    public void setBlockFromDate(final Instant blockFromDate) {
-        this.blockFromDate = blockFromDate;
-    }
-
-    public Instant getBlockToDate() {
-        return blockToDate;
-    }
-
-    public void setBlockToDate(final Instant blockToDate) {
-        this.blockToDate = blockToDate;
-    }
-
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        final LocationStatus that = (LocationStatus) o;
-
-        return new EqualsBuilder()
-                .append(blockingReason, that.blockingReason)
-                .append(blockFromDate, that.blockFromDate)
-                .append(blockToDate, that.blockToDate)
-                .isEquals();
-    }
-
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(blockingReason)
-                .append(blockFromDate)
-                .append(blockToDate)
-                .toHashCode();
-    }
-
-    @Override
-    public String toString() {
-        return "LocationStatus{"
-                + "blockingReason='" + blockingReason + '\''
-                + ", blockFromDate='" + blockFromDate + '\''
-                + ", blockToDate='" + blockToDate + '\''
-                + '}';
-    }
 }

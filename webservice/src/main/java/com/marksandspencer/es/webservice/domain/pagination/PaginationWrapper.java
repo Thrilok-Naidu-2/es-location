@@ -28,8 +28,7 @@ import java.util.List;
 })
 
 @Introspected
-@Serdeable.Serializable
-@Serdeable.Deserializable
+@Serdeable
 public class PaginationWrapper<T> {
 
     private List<T> content;

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.*;
 import com.marksandspencer.es.webservice.domain.LocationListing;
 import com.marksandspencer.es.webservice.domain.pagination.PaginationWrapper;
 import io.micronaut.data.model.Page;
+import lombok.*;
 
 
 /**
@@ -18,30 +19,14 @@ import io.micronaut.data.model.Page;
 // the below two lines put a wrapper around the json
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
 @JsonTypeName("locations")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
 public class LocationListingListWrapper {
 
     @JsonProperty("listing")
     private PaginationWrapper<LocationListing> listing;
 
-    public LocationListingListWrapper() {
-    }
-
-    public LocationListingListWrapper(final PaginationWrapper<LocationListing> listing) {
-        this.listing = listing;
-    }
-
-    public PaginationWrapper<LocationListing> getListing() {
-        return listing;
-    }
-
-    public void setListing(final PaginationWrapper<LocationListing> listing) {
-        this.listing = listing;
-    }
-
-    @Override
-    public String toString() {
-        return "LocationListingListWrapper{" +
-                "listing=" + listing +
-                '}';
-    }
 }

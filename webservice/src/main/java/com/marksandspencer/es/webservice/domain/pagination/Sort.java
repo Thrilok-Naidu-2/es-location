@@ -13,8 +13,7 @@ import io.micronaut.serde.annotation.Serdeable;
         "unsorted"
 })
 @Introspected
-@Serdeable.Serializable
-@Serdeable.Deserializable
+@Serdeable
 public class Sort {
 
     private boolean sorted;

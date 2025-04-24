@@ -12,6 +12,7 @@ import io.micronaut.data.annotation.MappedEntity;
 import io.micronaut.data.annotation.MappedProperty;
 import io.micronaut.serde.annotation.Serdeable;
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Data;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -24,14 +25,13 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({"locationGroupId", "parentGroups"})
 @Introspected
-@Serdeable.Serializable
-@Serdeable.Deserializable
-//@MappedEntity(value = "GlnLocationGroups")
+@Serdeable
+@Data
 @MappedEntity(value = "#{ T(com.marksandspencer.es.webservice.configuration.ApplicationConfig).getLocationGroupCollection()}")
 public class LocationGroup {
 
     @Id
-    @BsonProperty("_id")  // subject to correction - need to check how it saves in the primary key in db, with _id or ID (should be _id in DB and ID in reponse)
+    @BsonProperty("_id")  // subject to correction - need to check how it saves the primary key in db, with _id or ID (should be _id in DB and ID in reponse)
     @JsonProperty("ID")
     @BsonRepresentation(BsonType.STRING)
     @Schema(description = "GLN of the associated locations. The value in the SAP interfaces in 4 digit SAP codes, which need converting to GLN. Sap Site code is from I0006/E1OCLFM/OBJEK")
@@ -40,60 +40,12 @@ public class LocationGroup {
     @JsonProperty
     @Schema(description = "Retrieve only groups, where the parentGroup is  ZFIDIV, ZGMDIV, ZGMARE, ZGMSOC, ZFDPE, ZGMCCL, ZFDCS, ZFDMG, ZFDDRS")
     private List<ParentGroup> parentGroups;
-
-    public String getLocationGroupId() {
-        return locationGroupId;
-    }
-
-    public void setLocationGroupId(String locationGroupId) {
-        this.locationGroupId = locationGroupId;
-    }
-
-    public List<ParentGroup> getParentGroups() {
-        return parentGroups;
-    }
-
-    public void setParentGroups(List<ParentGroup> parentGroups) {
-        this.parentGroups = parentGroups;
-    }
-
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        final LocationGroup location = (LocationGroup) o;
-
-        return new EqualsBuilder()
-                .append(locationGroupId, location.locationGroupId)
-                .append(parentGroups, location.parentGroups)
-                .isEquals();
-    }
-
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(locationGroupId)
-                .append(parentGroups)
-                .toHashCode();
-    }
-
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this)
-                .append("locationGroupId", locationGroupId)
-                .append("parentGroups", parentGroups)
-                .toString();
-    }
-
+    
+    
     @Introspected
     @Serdeable.Serializable
     @Serdeable.Deserializable
+    @Data
     public static class ParentGroup {
 
         @JsonProperty
@@ -108,72 +60,13 @@ public class LocationGroup {
         @JsonProperty
         @Schema(description = "List of groups attached to the store group. Normally the location will have one, but could be more")
         private List<Group> groups;
-
-        public ParentGroupID getParentGroupId() {
-            return parentGroupId;
-        }
-
-        public void setParentGroupId(ParentGroupID parentGroupId) {
-            this.parentGroupId = parentGroupId;
-        }
-
-        public ParentGroupName getName() {
-            return name;
-        }
-
-        public void setName(ParentGroupName name) {
-            this.name = name;
-        }
-
-        public List<Group> getGroups() {
-            return groups;
-        }
-
-        public void setGroups(List<Group> groups) {
-            this.groups = groups;
-        }
-
-        @Override
-        public boolean equals(final Object o) {
-            if (this == o) {
-                return true;
-            }
-
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
-
-            final ParentGroup parentGroup = (ParentGroup) o;
-
-            return new EqualsBuilder()
-                    .append(parentGroupId, parentGroup.parentGroupId)
-                    .append(name, parentGroup.name)
-                    .append(groups, parentGroup.groups)
-                    .isEquals();
-        }
-
-        @Override
-        public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(parentGroupId)
-                    .append(name)
-                    .append(groups)
-                    .toHashCode();
-        }
-
-        @Override
-        public String toString() {
-            return new ToStringBuilder(this)
-                    .append("parentGroupId", parentGroupId)
-                    .append("name", name)
-                    .append("groups", groups)
-                    .toString();
-        }
+        
     }
 
     @Introspected
     @Serdeable.Serializable
     @Serdeable.Deserializable
+    @Data
     public static class Group {
 
         @JsonProperty
@@ -183,55 +76,6 @@ public class LocationGroup {
         @JsonProperty
         @Schema(description = "I0006/E1KLAHM/E1SWORM/KSCHL ,Where I0006/E1KLAHM/E1SWORM/SPRAS_ISO = \"EN\" and I0006/E1KLAHM/E1SWORM/KLPOS> = \"01\"")
         private String name;
-
-        public String getGroupId() {
-            return groupId;
-        }
-
-        public void setGroupId(String groupId) {
-            this.groupId = groupId;
-        }
-
-        public String getName() {
-            return name;
-        }
-
-        public void setName(String name) {
-            this.name = name;
-        }
-
-        @Override
-        public boolean equals(final Object o) {
-            if (this == o) {
-                return true;
-            }
-
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
-
-            final Group group = (Group) o;
-
-            return new EqualsBuilder()
-                    .append(groupId, group.groupId)
-                    .append(name, group.name)
-                    .isEquals();
-        }
-
-        @Override
-        public int hashCode() {
-            return new HashCodeBuilder(17, 37)
-                    .append(groupId)
-                    .append(name)
-                    .toHashCode();
-        }
-
-        @Override
-        public String toString() {
-            return new ToStringBuilder(this)
-                    .append("groupId", groupId)
-                    .append("name", name)
-                    .toString();
-        }
+        
     }
 }

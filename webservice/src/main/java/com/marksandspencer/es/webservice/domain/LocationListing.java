@@ -5,6 +5,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+
+import java.util.Objects;
 
 /**
  * This LocationListing object contains a few key attributes from the main Location object.
@@ -21,6 +27,10 @@ import io.swagger.v3.oas.annotations.media.Schema;
         "locationType"
         })
 @JsonRootName(value = "listing")
+@Getter
+@Setter
+@NoArgsConstructor
+@ToString
 public class LocationListing {
 
     @JsonProperty
@@ -55,70 +65,12 @@ public class LocationListing {
             + "56=NL - Full Line, 57=WH Smith, 58=Compass UK, 59=Relay France, 60=NS Stations, 61=Gift Card Partner, 62=BP Netherlands, 63=FSV Locations, 65=S.F.H Invest, 67=M&S Belgium, 68=Tourvest Inflight, 69=WH Smith High Street, 70=WHS Travel Stores, 71=Ocado Limited, 99=POS Retail Ref")
     private LocationEnums.LocationType locationType;
 
-    public LocationListing() {
-    }
-
     public LocationListing(final String locationId, final String locationName, final String description) {
         this.locationId = locationId;
         this.locationName = locationName;
         this.locationDescription = description;
     }
 
-    public String getLocationId() {
-        return locationId;
-    }
-
-    public void setLocationId(final String locationId) {
-        this.locationId = locationId;
-    }
-
-    public String getLocationName() {
-        return locationName;
-    }
-
-    public void setLocationName(final String locationName) {
-        this.locationName = locationName;
-    }
-
-    public String getLocationDescription() {
-        return locationDescription;
-    }
-
-    public void setLocationDescription(final String description) {
-        this.locationDescription = description;
-    }
-
-    public String getLegacyShortDesc() {
-        return legacyShortDesc;
-    }
-
-    public void setLegacyShortDesc(String legacyShortDesc) {
-        this.legacyShortDesc = legacyShortDesc;
-    }
-
-    public void setSapSiteCode(String sapSiteCode) {
-        this.sapSiteCode = sapSiteCode;
-    }
-
-    public String getSapSiteCode() {
-        return sapSiteCode;
-    }
-
-    public String getSalesOrganisation() {
-        return salesOrganisation;
-    }
-
-    public void setSalesOrganisation(String salesOrganisation) {
-        this.salesOrganisation = salesOrganisation;
-    }
-
-    public LocationEnums.LocationType getLocationType() {
-        return locationType;
-    }
-
-    public void setLocationType(LocationEnums.LocationType locationType) {
-        this.locationType = locationType;
-    }
 
     @Override
     public boolean equals(final Object o) {
@@ -162,18 +114,5 @@ public class LocationListing {
         result = 31 * result + (getSalesOrganisation() != null ? getSalesOrganisation().hashCode() : 0);
         result = 31 * result + (getLocationType() != null ? getLocationType().hashCode() : 0);
         return result;
-    }
-
-    @Override
-    public String toString() {
-        return "LocationListing{"
-                + "locationId='" + locationId + '\''
-                + ", locationName='" + locationName + '\''
-                + ", locationDescription='" + locationDescription + '\''
-                + ", legacyShortDesc='" + legacyShortDesc + '\''
-                + ", sapSiteCode='" + sapSiteCode + '\''
-                + ", salesOrganisation='" + salesOrganisation + '\''
-                + ", locationType='" + locationType + '\''
-                + '}';
     }
 }

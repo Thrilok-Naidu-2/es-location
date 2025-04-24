@@ -6,6 +6,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import io.micronaut.core.annotation.Introspected;
 import io.micronaut.serde.annotation.Serdeable;
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -13,81 +16,22 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import java.time.LocalTime;
 
 @Introspected
-@Serdeable.Serializable
-@Serdeable.Deserializable
+@Serdeable
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
 public class ScheduleTimes {
 
     @JsonProperty
-    //@JsonSerialize(using = CustomLocalTimeIsoSerializer.class)
-    //@JsonDeserialize(using = CustomLocalTimeIsoDeserializer.class)
     @JsonFormat(pattern = "HH:mm")
     @Schema(description = "The time the store open/start of trading. ")
     @JsonInclude
     private LocalTime start;
 
     @JsonProperty
-    //@JsonSerialize(using = CustomLocalTimeIsoSerializer.class)
-    //@JsonDeserialize(using = CustomLocalTimeIsoDeserializer.class)
     @JsonFormat(pattern = "HH:mm")
     @Schema(description = "The time the store closes/end of trading")
     @JsonInclude
     private LocalTime end;
 
-    public ScheduleTimes() {
-    }
-
-    public ScheduleTimes(final LocalTime start, final LocalTime end) {
-        this.start = start;
-        this.end = end;
-    }
-
-    public LocalTime getStart() {
-        return start;
-    }
-
-    public void setStart(final LocalTime start) {
-        this.start = start;
-    }
-
-    public LocalTime getEnd() {
-        return end;
-    }
-
-    public void setEnd(final LocalTime end) {
-        this.end = end;
-    }
-
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        final ScheduleTimes that = (ScheduleTimes) o;
-
-        return new EqualsBuilder()
-                .append(start, that.start)
-                .append(end, that.end)
-                .isEquals();
-    }
-
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(start)
-                .append(end)
-                .toHashCode();
-    }
-
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this)
-                .append("start", start)
-                .append("end", end)
-                .toString();
-    }
 }
