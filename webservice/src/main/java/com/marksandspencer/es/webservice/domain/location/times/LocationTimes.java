@@ -21,7 +21,8 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
         "tradingHours"
         })
 @Introspected
-@Serdeable
+@Serdeable.Serializable
+@Serdeable.Deserializable
 @NoArgsConstructor
 @Data
 @MappedEntity(value = "#{ T(com.marksandspencer.es.webservice.configuration.ApplicationConfig).getLocationTimesCollection()}")
