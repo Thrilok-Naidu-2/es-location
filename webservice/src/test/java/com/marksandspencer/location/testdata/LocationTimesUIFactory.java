@@ -1,7 +1,11 @@
 package com.marksandspencer.location.testdata;
 
-
-import com.marksandspencer.es.webservice.domain.location.times.ui.*;
+import com.marksandspencer.es.webservice.domain.location.times.ui.CoreHours;
+import com.marksandspencer.es.webservice.domain.location.times.ui.FacilitiesUI;
+import com.marksandspencer.es.webservice.domain.location.times.ui.HourTypes;
+import com.marksandspencer.es.webservice.domain.location.times.ui.LocationTimesUI;
+import com.marksandspencer.es.webservice.domain.location.times.ui.Service;
+import com.marksandspencer.es.webservice.domain.location.times.ui.SpecialHours;
 
 import java.util.List;
 import java.util.Objects;

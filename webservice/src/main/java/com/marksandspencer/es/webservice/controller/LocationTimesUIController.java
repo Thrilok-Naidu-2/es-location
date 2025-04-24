@@ -4,9 +4,12 @@ import com.marksandspencer.es.webservice.domain.location.times.ui.LocationTimesU
 import com.marksandspencer.es.webservice.domain.response.MessageResponse;
 import com.marksandspencer.es.webservice.service.LocationTimesUIService;
 import io.micronaut.http.HttpResponse;
-import io.micronaut.http.HttpStatus;
 import io.micronaut.http.MediaType;
-import io.micronaut.http.annotation.*;
+import io.micronaut.http.annotation.Body;
+import io.micronaut.http.annotation.Controller;
+import io.micronaut.http.annotation.Get;
+import io.micronaut.http.annotation.PathVariable;
+import io.micronaut.http.annotation.Post;
 import io.swagger.v3.oas.annotations.Operation;
 
 @Controller(value = "/api/locations", produces = MediaType.APPLICATION_JSON)

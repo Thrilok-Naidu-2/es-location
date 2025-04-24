@@ -1,7 +1,18 @@
 package com.marksandspencer.es.webservice.factory;
 
-import com.marksandspencer.es.webservice.domain.*;
-import com.marksandspencer.es.webservice.domain.location.times.ui.*;
+import com.marksandspencer.es.webservice.domain.Address;
+import com.marksandspencer.es.webservice.domain.Facilities;
+import com.marksandspencer.es.webservice.domain.Location;
+import com.marksandspencer.es.webservice.domain.LocationEnums;
+import com.marksandspencer.es.webservice.domain.LocationListing;
+import com.marksandspencer.es.webservice.domain.LocationStatus;
+import com.marksandspencer.es.webservice.domain.Telephone;
+import com.marksandspencer.es.webservice.domain.location.times.ui.CoreHours;
+import com.marksandspencer.es.webservice.domain.location.times.ui.FacilitiesUI;
+import com.marksandspencer.es.webservice.domain.location.times.ui.HourTypes;
+import com.marksandspencer.es.webservice.domain.location.times.ui.LocationTimesUI;
+import com.marksandspencer.es.webservice.domain.location.times.ui.Service;
+import com.marksandspencer.es.webservice.domain.location.times.ui.SpecialHours;
 import io.micronaut.data.model.Page;
 import io.micronaut.data.model.Pageable;
 

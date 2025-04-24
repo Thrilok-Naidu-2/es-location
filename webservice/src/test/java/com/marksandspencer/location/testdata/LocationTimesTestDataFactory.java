@@ -1,14 +1,30 @@
 package com.marksandspencer.location.testdata;
 
-
 import com.marksandspencer.es.webservice.domain.location.times.LocationTimes;
 import com.marksandspencer.es.webservice.domain.location.times.OperationalTimesSchedule;
 import com.marksandspencer.es.webservice.domain.location.times.WeeklySchedule;
 import com.marksandspencer.es.webservice.domain.location.times.WeeklyScheduleExceptionLocationTime;
 import com.marksandspencer.es.webservice.domain.location.times.ui.LocationTimesUI;
 
-import static com.marksandspencer.location.testdata.LocationTimesFactory.*;
-import static com.marksandspencer.location.testdata.LocationTimesUIFactory.*;
+import static com.marksandspencer.location.testdata.LocationTimesFactory.base;
+import static com.marksandspencer.location.testdata.LocationTimesFactory.exception;
+import static com.marksandspencer.location.testdata.LocationTimesFactory.friday;
+import static com.marksandspencer.location.testdata.LocationTimesFactory.locationTimes;
+import static com.marksandspencer.location.testdata.LocationTimesFactory.monday;
+import static com.marksandspencer.location.testdata.LocationTimesFactory.saturday;
+import static com.marksandspencer.location.testdata.LocationTimesFactory.sunday;
+import static com.marksandspencer.location.testdata.LocationTimesFactory.thursday;
+import static com.marksandspencer.location.testdata.LocationTimesFactory.tradingHours;
+import static com.marksandspencer.location.testdata.LocationTimesFactory.tuesday;
+import static com.marksandspencer.location.testdata.LocationTimesFactory.validFrom;
+import static com.marksandspencer.location.testdata.LocationTimesFactory.validTo;
+import static com.marksandspencer.location.testdata.LocationTimesFactory.wednesday;
+import static com.marksandspencer.location.testdata.LocationTimesUIFactory.coreHours;
+import static com.marksandspencer.location.testdata.LocationTimesUIFactory.facilities;
+import static com.marksandspencer.location.testdata.LocationTimesUIFactory.hourTypes;
+import static com.marksandspencer.location.testdata.LocationTimesUIFactory.locationTimesUI;
+import static com.marksandspencer.location.testdata.LocationTimesUIFactory.services;
+import static com.marksandspencer.location.testdata.LocationTimesUIFactory.specialHours;
 import static java.lang.String.valueOf;
 
 

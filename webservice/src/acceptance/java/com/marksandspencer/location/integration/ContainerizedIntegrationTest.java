@@ -1,4 +1,4 @@
-package com.marksandspencer.location.integrationTest;
+package com.marksandspencer.location.integration;
 
 
 import com.marksandspencer.es.webservice.configuration.LocationConfig;
@@ -14,30 +14,26 @@ import com.marksandspencer.es.webservice.repository.LocationTimesUIRepository;
 import com.marksandspencer.location.config.AcceptanceTestSetup;
 import com.marksandspencer.location.testdata.LocationGroupFactory;
 import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
-import com.marksandspencer.location.testdata.LocationTimesUIFactory;
 import io.micronaut.context.annotation.Property;
 import io.micronaut.context.annotation.Value;
-import io.micronaut.core.annotation.NonNull;
 import io.micronaut.core.util.StringUtils;
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
-import io.micronaut.test.support.TestPropertyProvider;
-import io.micronaut.transaction.annotation.Transactional;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
-import jakarta.annotation.PostConstruct;
 import jakarta.inject.Inject;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 
-import javax.swing.table.TableRowSorter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.Matchers.equalTo;
-import static org.mockito.Mockito.mock;
 
 
 /**

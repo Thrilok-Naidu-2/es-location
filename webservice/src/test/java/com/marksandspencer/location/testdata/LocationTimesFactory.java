@@ -1,8 +1,11 @@
 package com.marksandspencer.location.testdata;
 
-
-
-import com.marksandspencer.es.webservice.domain.location.times.*;
+import com.marksandspencer.es.webservice.domain.location.times.LocationTimes;
+import com.marksandspencer.es.webservice.domain.location.times.OperationalTimesSchedule;
+import com.marksandspencer.es.webservice.domain.location.times.ScheduleTimes;
+import com.marksandspencer.es.webservice.domain.location.times.WeeklySchedule;
+import com.marksandspencer.es.webservice.domain.location.times.WeeklyScheduleExceptionLocationTime;
+import com.marksandspencer.es.webservice.domain.location.times.WeeklyScheduleForExceptionLocationTime;
 
 import java.time.LocalDate;
 import java.time.LocalTime;

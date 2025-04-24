@@ -25,7 +25,12 @@ import io.micronaut.data.model.Page;
 import io.micronaut.data.model.Pageable;
 import io.micronaut.http.HttpResponse;
 import io.micronaut.http.MediaType;
-import io.micronaut.http.annotation.*;
+import io.micronaut.http.annotation.Body;
+import io.micronaut.http.annotation.Controller;
+import io.micronaut.http.annotation.Get;
+import io.micronaut.http.annotation.PathVariable;
+import io.micronaut.http.annotation.Post;
+import io.micronaut.http.annotation.QueryValue;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
@@ -36,8 +41,6 @@ import jakarta.validation.Valid;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.HashMap;
-import java.util.Map;
 
 import static io.swagger.v3.oas.annotations.enums.ParameterIn.QUERY;
 
@@ -97,7 +100,7 @@ public class LocationController {
      * @return {@link LocationListingListWrapper}
      */
     @Operation(summary = "This will return Location Details based on the Location Id(GLN) provided")
-    @Get(value = "/v1/search",produces = MediaType.APPLICATION_JSON)
+    @Get(value = "/v1/search", produces = MediaType.APPLICATION_JSON)
     @Parameters({
             @Parameter(name = "page", schema = @Schema(implementation = Integer.class), in = QUERY,
                     description = "Results page you want to retrieve (0..N)"),

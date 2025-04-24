@@ -1,5 +1,4 @@
 plugins {
-//    id("io.micronaut.application") version "4.4.4" //subject to correction
     id("io.micronaut.minimal.application") version "4.5.0" //subject to correction
     id("io.micronaut.aot") version "4.5.0"
     id("checkstyle")
@@ -44,10 +43,10 @@ checkstyle {
 }
 
 
-//checkstyleMain.enabled = true
-//checkstyleTest.enabled = true
-//check.dependsOn checkstyleMain, checkstyleTest
-//test.dependsOn checkstyleMain, checkstyleTest
+checkstyleMain.enabled = true
+checkstyleTest.enabled = true
+check.dependsOn checkstyleMain, checkstyleTest
+test.dependsOn checkstyleMain, checkstyleTest
 
 sourceSets {
     main {
@@ -143,9 +142,9 @@ acceptanceTest {
     dependsOn tasks.processResources
     systemProperties = System.properties
     useJUnitPlatform()
-//    checkstyleAcceptanceTest.enabled = true
-//    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
-//    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
 
 

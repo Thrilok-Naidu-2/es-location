@@ -6,12 +6,12 @@ import com.marksandspencer.es.webservice.service.LocationTimesUIService;
 import com.marksandspencer.es.webservice.service.impl.LocationTimesUIServiceImpl;
 import com.marksandspencer.location.testdata.LocationTimesTestDataFactory;
 import com.mongodb.MongoException;
+import io.micronaut.http.HttpStatus;
 import io.micronaut.test.annotation.MockBean;
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import jakarta.inject.Inject;
-import io.micronaut.http.HttpStatus;
 import org.junit.jupiter.api.Test;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;

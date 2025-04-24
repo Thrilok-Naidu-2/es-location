@@ -22,9 +22,9 @@ public class CustomJsonErrorHandler implements ExceptionHandler<JsonSyntaxExcept
     public HttpResponse<?> handle(HttpRequest request, JsonSyntaxException exception) {
         String errorReference = UUID.randomUUID().toString();
 
-        String errorMessage = "JSON parse error: " +
-                exception.getCause().getMessage() +
-                " : Error Reference: " + errorReference;
+        String errorMessage = "JSON parse error: "
+                + exception.getCause().getMessage()
+                + " : Error Reference: " + errorReference;
 
         Map<String, String> errorResponse = new HashMap<>();
         errorResponse.put("message", errorMessage);
