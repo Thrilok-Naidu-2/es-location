@@ -1,7 +1,9 @@
 package com.marksandspencer.es.webservice.domain.location.times;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import io.micronaut.serde.annotation.Serdeable;
 
+@Serdeable
 public class WeeklyScheduleForExceptionLocationTime extends WeeklySchedule {
 
     public WeeklyScheduleForExceptionLocationTime() {
