@@ -27,7 +27,7 @@ import java.util.List;
 @Serdeable.Serializable
 @Serdeable.Deserializable
 //@MappedEntity(value = "GlnLocationGroups")
-@MappedEntity(value = "#{ T(com.marksandspencer.es.dataextract.configuration.ApplicationConfig).getLocationGroupCollection()}")
+@MappedEntity(value = "#{ T(com.marksandspencer.es.webservice.configuration.ApplicationConfig).getLocationGroupCollection()}")
 public class LocationGroup {
 
     @Id

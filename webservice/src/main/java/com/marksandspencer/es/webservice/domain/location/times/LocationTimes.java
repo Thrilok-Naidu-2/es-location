@@ -20,7 +20,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 @Serdeable.Serializable
 @Serdeable.Deserializable
 //@MappedEntity(value = "LocationTimes_v2")
-@MappedEntity(value = "#{ T(com.marksandspencer.es.dataextract.configuration.ApplicationConfig).getLocationTimesCollection()}")
+@MappedEntity(value = "#{ T(com.marksandspencer.es.webservice.configuration.ApplicationConfig).getLocationTimesCollection()}")
 public class LocationTimes {
 
     @JsonProperty

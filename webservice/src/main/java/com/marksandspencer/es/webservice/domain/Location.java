@@ -63,7 +63,7 @@ import java.util.List;
 @Serdeable.Serializable
 @Serdeable.Deserializable
 //@MappedEntity(value = "location-v2")
-@MappedEntity(value = "#{ T(com.marksandspencer.es.dataextract.configuration.ApplicationConfig).getCollectionName()}")
+@MappedEntity(value = "#{ T(com.marksandspencer.es.webservice.configuration.ApplicationConfig).getCollectionName()}")
 public class Location {
 
     @JsonProperty
